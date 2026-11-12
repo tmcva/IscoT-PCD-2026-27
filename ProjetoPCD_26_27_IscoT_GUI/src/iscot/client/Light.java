@@ -1,0 +1,56 @@
+package iscot.client;
+
+import java.awt.BorderLayout;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+
+import iscot.client.gui.LightIcon;
+
+import iscot.enums.Areas;
+
+import iscot.events.AreaLightingOrderEvent;
+
+public class Light {
+
+    public static void main(String[] args) throws NumberFormatException, InterruptedException {
+        if(args.length!=3) {
+            System.err.println("Invalid arguments!");
+        }
+        else {
+            // TODO connect to the server
+
+            // TODO register with the server
+            Areas area=Areas.valueOf(args[2]);
+
+            JFrame janela = new JFrame("Luz em "+area);
+            janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+
+            // Criar os componentes gráficos
+            JPanel painel=new JPanel();
+            painel.setLayout(new BorderLayout());
+
+            LightIcon light = new LightIcon();
+
+            painel.add(light,BorderLayout.CENTER);
+            janela.setContentPane(painel);
+            janela.setLocation(600, 400);
+            janela.setMinimumSize(janela.getSize());
+            janela.pack();
+            janela.setVisible(true);
+
+            Thread.sleep(5000);
+
+            // TODO: receive and handle messages from server
+
+            // Simular a receção de uma ordem
+            AreaLightingOrderEvent evento =
+                    new AreaLightingOrderEvent(area, true);
+
+            System.out.println(evento);
+
+            // Aplicar a ordem ao componente gráfico
+            light.setLigada(evento.isLigada());
+        }
+    }
+}
