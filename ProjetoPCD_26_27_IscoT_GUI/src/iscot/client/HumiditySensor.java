@@ -1,12 +1,17 @@
 package iscot.client;
 
 import java.awt.BorderLayout;
+
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+
 import iscot.client.gui.LightIcon;
 import iscot.client.gui.SensorControl;
+
 import iscot.enums.Areas;
 import iscot.enums.Type;
+
+import iscot.events.HumiditySensorEvent;
 
 public class HumiditySensor {
 
@@ -40,8 +45,10 @@ public class HumiditySensor {
 			SensorControl sensorControl= new SensorControl( "☀", "Humidade - "+area, "%",
 				    0, 100, 1, 50,
 				    valor -> {
-				    	// TODO handle change in sensor
-				    	System.out.println("Mudou para:"+valor);
+				        HumiditySensorEvent evento =
+				            new HumiditySensorEvent(area, valor);
+
+				        System.out.println(evento);
 				    });
 			painel.add(sensorControl,BorderLayout.CENTER);
 			janela.setContentPane(painel);

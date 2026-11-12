@@ -2,9 +2,11 @@ package iscot.client;
 
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
+
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+
 import java.net.Socket;
 import java.net.UnknownHostException;
 
@@ -14,8 +16,11 @@ import javax.swing.JPanel;
 
 import iscot.client.gui.LightIcon;
 import iscot.client.gui.VentilatorIcon;
+
 import iscot.enums.Areas;
 import iscot.enums.Type;
+
+import iscot.events.AreaVentilationOrderEvent;
 
 public class Ventilator {
 
@@ -56,11 +61,21 @@ public class Ventilator {
 			janela.setVisible(true);
 			
 			Thread.sleep(5000);
-			ventilator.setAtivo(true);
+			//ventilator.setAtivo(true);
 
 			// TODO: receive and handle messages from server
 			
 			// TODO: for first phase: create an appropriate event hardcoded locally and change the GUI accordingly
+
+
+			// Simular a receção de uma ordem para ligar
+			AreaVentilationOrderEvent evento = new AreaVentilationOrderEvent(area, true);
+			
+			System.out.println(evento);
+			
+			// Aplicar a ordem ao componente gráfico
+			ventilator.setLigado(evento.isLigado());
+
 		}
 	}
 }
