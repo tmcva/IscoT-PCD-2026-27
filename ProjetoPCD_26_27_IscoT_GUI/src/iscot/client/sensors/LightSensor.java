@@ -1,4 +1,4 @@
-package iscot.client;
+package iscot.client.sensors;
 
 import java.awt.BorderLayout;
 
@@ -6,10 +6,12 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 import iscot.client.gui.SensorControl;
-import iscot.enums.Areas;
-import iscot.events.GroundMoistureSensorEvent;
 
-public class GroundMoistureSensor {
+import iscot.enums.Areas;
+
+import iscot.events.LightSensorEvent;
+
+public class LightSensor {
 
     public static void main(String[] args) throws NumberFormatException, InterruptedException {
         if(args.length!=3) {
@@ -21,7 +23,7 @@ public class GroundMoistureSensor {
             // TODO register with the server
             Areas area=Areas.valueOf(args[2]);
 
-            JFrame janela = new JFrame("Humidade do solo em "+area);
+            JFrame janela = new JFrame("Luminosidade em "+area);
             janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
             // Criar os componentes gráficos
@@ -29,11 +31,11 @@ public class GroundMoistureSensor {
             painel.setLayout(new BorderLayout());
 
             SensorControl sensorControl = new SensorControl(
-                    "S", "Humidade do solo - "+area, "%",
-                    0, 100, 1, 50,
+                    "L", "Luminosidade - "+area, "lux",
+                    0, 1000, 10, 500,
                     valor -> {
-                        GroundMoistureSensorEvent evento =
-                                new GroundMoistureSensorEvent(area, valor);
+                        LightSensorEvent evento =
+                                new LightSensorEvent(area, valor);
 
                         System.out.println(evento);
                     });
