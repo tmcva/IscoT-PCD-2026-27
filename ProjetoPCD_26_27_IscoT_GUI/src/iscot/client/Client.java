@@ -19,8 +19,13 @@ public abstract class Client {
 	    try {
 			doConnections();
 		} catch (IOException e) {
-			socket.close();
+			try {
+				disconnect();
+			} catch (IOException e1) {
+				e.addSuppressed(e1); // O método addSuppressed() permite associar uma exceção secundária à exceção principal, sem perder informação sobre nenhuma delas.
+			}
 			e.printStackTrace();
+			throw e;
 		}
 	}
 	

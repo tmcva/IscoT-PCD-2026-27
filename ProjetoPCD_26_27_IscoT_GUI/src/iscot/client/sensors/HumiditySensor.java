@@ -10,6 +10,7 @@ import iscot.client.Sensor;
 import iscot.client.gui.SensorControl;
 import iscot.enums.Areas;
 import iscot.events.HumiditySensorEvent;
+import iscot.utils.Utils;
 
 public class HumiditySensor extends Sensor {
 
@@ -23,15 +24,22 @@ public class HumiditySensor extends Sensor {
 	 * @throws InterruptedException 
 	 */
 	public static void main(String[] args) throws NumberFormatException, InterruptedException {
-		if(args.length!=3) {
+		if(args.length!=3 || !Utils.isNumeric(args[1]) || !Utils.containsArea(args[2])) {
 			System.err.println("Invalid arguments!");
 		}
 		else {
-			// TODO connect to the server
-
-			// TODO register with the server
+			String serverAddr = args[0];
+			int port = Integer.parseInt(args[1]);
+			
 			Areas area=Areas.valueOf(args[2]);
 			
+			HumiditySensor humiditySensor = new HumiditySensor();
+			try {
+				humiditySensor.connectToServer(serverAddr, port);
+			} catch (IOException e) {
+				e.printStackTrace();
+				return;
+			}
 
 			JFrame janela = new JFrame("Humidade em "+area);
 			janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
