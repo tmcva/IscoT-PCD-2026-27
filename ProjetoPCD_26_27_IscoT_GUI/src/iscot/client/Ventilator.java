@@ -22,7 +22,7 @@ import iscot.enums.Type;
 
 import iscot.events.AreaVentilationOrderEvent;
 
-public class Ventilator {
+public class Ventilator extends Client{
 
 	/**
 	 * 

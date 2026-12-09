@@ -11,7 +11,7 @@ import iscot.enums.Areas;
 
 import iscot.events.AreaIrrigationOrderEvent;
 
-public class Irrigation {
+public class Irrigation extends Client {
 
     public static void main(String[] args) throws NumberFormatException, InterruptedException {
         if(args.length!=3) {

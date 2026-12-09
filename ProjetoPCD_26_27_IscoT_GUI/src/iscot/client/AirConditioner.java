@@ -12,7 +12,7 @@ import iscot.enums.AirConditioningMode;
 
 import iscot.events.AreaTemperatureOrderEvent;
 
-public class AirConditioner {
+public class AirConditioner extends Client{
 
     public static void main(String[] args) throws NumberFormatException, InterruptedException {
         if(args.length!=3) {

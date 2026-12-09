@@ -5,6 +5,7 @@ import java.awt.BorderLayout;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+import iscot.client.Client;
 import iscot.client.gui.LightIcon;
 import iscot.client.gui.SensorControl;
 
@@ -13,7 +14,7 @@ import iscot.enums.Type;
 
 import iscot.events.HumiditySensorEvent;
 
-public class HumiditySensor {
+public class HumiditySensor extends Client {
 
 	/**
 	 * 

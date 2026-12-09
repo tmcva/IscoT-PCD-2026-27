@@ -11,7 +11,7 @@ import iscot.enums.Areas;
 
 import iscot.events.AreaLightingOrderEvent;
 
-public class Light {
+public class Light extends Client{
 
     public static void main(String[] args) throws NumberFormatException, InterruptedException {
         if(args.length!=3) {

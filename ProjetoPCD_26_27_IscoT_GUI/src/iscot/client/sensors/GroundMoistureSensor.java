@@ -5,11 +5,12 @@ import java.awt.BorderLayout;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+import iscot.client.Client;
 import iscot.client.gui.SensorControl;
 import iscot.enums.Areas;
 import iscot.events.GroundMoistureSensorEvent;
 
-public class GroundMoistureSensor {
+public class GroundMoistureSensor extends Client {
 
     public static void main(String[] args) throws NumberFormatException, InterruptedException {
         if(args.length!=3) {
