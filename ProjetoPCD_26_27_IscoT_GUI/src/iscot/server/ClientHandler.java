@@ -8,8 +8,10 @@ import java.net.Socket;
 import iscot.enums.Areas;
 import iscot.enums.Type;
 import iscot.events.Event;
+import iscot.events.HighLevelOrderEvent;
 import iscot.events.RegistrationEvent;
 import iscot.events.RegistrationResponseEvent;
+import iscot.events.SensorEvent;
 import iscot.utils.Utils;
 
 public class ClientHandler extends Thread {
@@ -46,6 +48,7 @@ public class ClientHandler extends Thread {
 	private void handleEvent(Event event) throws IOException {
 		if(event instanceof RegistrationEvent) handleRegistration((RegistrationEvent) event);
 		else if(!isRegistered()) throw new IOException("Cliente não registado");
+		handlePublication(event);
 		System.out.println(event);
 	}
 
@@ -69,6 +72,17 @@ public class ClientHandler extends Thread {
 		out.writeObject(event);
 		out.flush();
 	}
+	
+	private void handlePublication(Event event) throws IOException {
+		if(event instanceof SensorEvent) {
+			if(!this.clientType.equals(Type.SENSOR)) throw new IOException("Tipo de Evento Sensor e Cliente não Sensor");
+		}
+		if(event instanceof HighLevelOrderEvent) {
+			if(!this.clientType.equals(Type.DECIDER)) throw new IOException("Tipo de Evento Order e Cliente não Decisor");
+		}
+		if(!event.getArea().equals(this.area)) throw new IOException();
+	}
+	
 	
 	@Override
 	public void run() {
