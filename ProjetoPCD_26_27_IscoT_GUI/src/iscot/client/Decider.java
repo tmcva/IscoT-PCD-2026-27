@@ -1,5 +1,5 @@
 package iscot.client;
 
-public abstract class Decider {
+public abstract class Decider extends Client {
 
 }
