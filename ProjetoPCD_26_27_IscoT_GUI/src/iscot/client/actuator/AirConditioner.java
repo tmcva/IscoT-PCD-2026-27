@@ -1,10 +1,11 @@
-package iscot.client;
+package iscot.client.actuator;
 
 import java.awt.BorderLayout;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+import iscot.client.Client;
 import iscot.client.gui.ACIcon;
 
 import iscot.enums.Areas;

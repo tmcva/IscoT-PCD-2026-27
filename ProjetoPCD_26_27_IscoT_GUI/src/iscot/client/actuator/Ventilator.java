@@ -1,4 +1,4 @@
-package iscot.client;
+package iscot.client.actuator;
 
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
@@ -14,6 +14,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+import iscot.client.Client;
 import iscot.client.gui.LightIcon;
 import iscot.client.gui.VentilatorIcon;
 
