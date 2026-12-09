@@ -10,7 +10,9 @@ public class Server {
 	
 	
 	public void startServing() throws IOException {
+		
 		ServerSocket ss = new ServerSocket(PORTO);
+		System.out.println("Servidor iniciado no porto " + PORTO);
 		
 		try {
 			while(true) {
@@ -21,9 +23,6 @@ public class Server {
 				
 				clientHandler.start();	
 			}
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
 		} finally {
 			ss.close();
 		}
