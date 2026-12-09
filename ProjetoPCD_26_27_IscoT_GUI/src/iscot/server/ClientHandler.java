@@ -16,7 +16,8 @@ public class ClientHandler extends Thread {
 	}
 	
 	private void doConnections() throws IOException {
-
+		out = new ObjectOutputStream(socket.getOutputStream());
+		in = new ObjectInputStream(socket.getInputStream());
 	}
 	
 	private void serve() throws IOException {
