@@ -7,7 +7,7 @@ import java.net.Socket;
 public class Server {
 	
 	private static final int PORTO = 8080;
-	
+	private final ClientRegistry registry = new ClientRegistry();
 	
 	public void startServing() throws IOException {
 		
@@ -19,7 +19,7 @@ public class Server {
 				
 				Socket socket = ss.accept();
 				
-				ClientHandler clientHandler = new ClientHandler(socket);
+				ClientHandler clientHandler = new ClientHandler(socket, registry);
 				
 				clientHandler.start();	
 			}

@@ -12,8 +12,10 @@ public class ClientHandler extends Thread {
 	private ObjectInputStream in;
 	private ObjectOutputStream out;
 	private final Socket socket;
+	private final ClientRegistry registry;
 	
-	public ClientHandler(Socket socket) {
+	public ClientHandler(Socket socket, ClientRegistry registry) {
+		this.registry = registry;
 		this.socket = socket;
 	}
 	

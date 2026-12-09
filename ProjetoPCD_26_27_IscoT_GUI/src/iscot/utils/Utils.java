@@ -1,6 +1,7 @@
 package iscot.utils;
 
 import iscot.enums.Areas;
+import iscot.enums.Type;
 
 public class Utils {
 	
@@ -21,6 +22,15 @@ public class Utils {
 	public static boolean containsArea(String value) {
 	    try {
 	        Areas.valueOf(value);
+	        return true;
+	    } catch (IllegalArgumentException | NullPointerException e) {
+	        return false;
+	    }
+	}
+	
+	public static boolean containsType(String value) {
+	    try {
+	        Type.valueOf(value);
 	        return true;
 	    } catch (IllegalArgumentException | NullPointerException e) {
 	        return false;
