@@ -16,12 +16,23 @@ public abstract class Client {
 	
 	protected void connectToServer(String address, int port) throws IOException {
 	    socket = new Socket(address, port);
-	    doConnections();
+	    try {
+			doConnections();
+		} catch (IOException e) {
+			socket.close();
+			e.printStackTrace();
+		}
 	}
 	
 	private void doConnections() throws IOException {
 		in = new ObjectInputStream(socket.getInputStream());
 		out = new ObjectOutputStream(socket.getOutputStream());
+	}
+	
+	protected void disconnect() throws IOException {
+		if(socket == null) return;
+		if(socket.isClosed()) return;
+		socket.close();
 	}
 	
 	protected synchronized void sendEvent(Event event) throws IOException {
