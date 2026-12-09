@@ -27,8 +27,19 @@ public class ClientHandler extends Thread {
 			Object obj = in.readObject();
 			if(obj instanceof Event) {
 				Event event = (Event) obj;
+				handleEvent(event);
 			}
 		}
+	}
+	
+	private void handleEvent(Event event) {
+		System.out.println(event);
+	}
+
+	public synchronized void sendEvent(Event event) throws IOException {
+		out.reset();
+		out.writeObject(event);
+		out.flush();
 	}
 	
 	@Override
