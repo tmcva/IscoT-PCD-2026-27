@@ -8,7 +8,11 @@ public class ClientHandler extends Thread {
 	
 	private ObjectInputStream in;
 	private ObjectOutputStream out;
-	private Socket socket;
+	private final Socket socket;
+	
+	public ClientHandler(Socket socket) {
+		this.socket = socket;
+	}
 	
 	
 }

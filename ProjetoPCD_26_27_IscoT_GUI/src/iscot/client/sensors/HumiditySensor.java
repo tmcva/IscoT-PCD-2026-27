@@ -1,18 +1,14 @@
 package iscot.client.sensors;
 
 import java.awt.BorderLayout;
+import java.io.IOException;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
-import iscot.client.Client;
 import iscot.client.Sensor;
-import iscot.client.gui.LightIcon;
 import iscot.client.gui.SensorControl;
-
 import iscot.enums.Areas;
-import iscot.enums.Type;
-
 import iscot.events.HumiditySensorEvent;
 
 public class HumiditySensor extends Sensor {
