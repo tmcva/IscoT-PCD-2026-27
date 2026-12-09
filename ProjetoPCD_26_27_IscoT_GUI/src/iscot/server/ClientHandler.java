@@ -5,6 +5,8 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
 
+import iscot.events.Event;
+
 public class ClientHandler extends Thread {
 	
 	private ObjectInputStream in;
@@ -20,8 +22,13 @@ public class ClientHandler extends Thread {
 		in = new ObjectInputStream(socket.getInputStream());
 	}
 	
-	private void serve() throws IOException {
-
+	private void serve() throws IOException, ClassNotFoundException {
+		while(true) {
+			Object obj = in.readObject();
+			if(obj instanceof Event) {
+				Event event = (Event) obj;
+			}
+		}
 	}
 	
 	@Override
@@ -31,7 +38,7 @@ public class ClientHandler extends Thread {
 			doConnections();
 			serve();
 			
-		} catch (IOException e) {
+		} catch (IOException | ClassNotFoundException e) {
 			e.printStackTrace();
 			
 		} finally {
