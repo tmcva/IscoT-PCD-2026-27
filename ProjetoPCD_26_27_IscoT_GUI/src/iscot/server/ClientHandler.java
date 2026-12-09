@@ -37,7 +37,7 @@ public class ClientHandler extends Thread {
 	private void serve() throws IOException, ClassNotFoundException {
 		while(true) {
 			Object obj = in.readObject();
-			if(!(obj instanceof Event)) throw new IOException();
+			if(!(obj instanceof Event)) throw new IOException("Objeto recebido inválido");
 			Event event = (Event) obj;
 			handleEvent(event);
 		}

@@ -10,12 +10,14 @@ import iscot.enums.Areas;
 import iscot.enums.Type;
 import iscot.events.Event;
 import iscot.events.RegistrationEvent;
+import iscot.events.RegistrationResponseEvent;
 
 public abstract class Client {
 	
 	private ObjectInputStream in;
 	private ObjectOutputStream out;
 	private Socket socket;
+	private int deviceId = 0;
 	
 	protected void connectToServer(String address, int port) throws IOException {
 	    socket = new Socket(address, port);
@@ -36,9 +38,13 @@ public abstract class Client {
 		out = new ObjectOutputStream(socket.getOutputStream());
 	}
 	
-	protected void register(Areas area, Type type) throws IOException {
+	protected void register(Areas area, Type type) throws IOException, ClassNotFoundException {
 		RegistrationEvent registrationEvent = new RegistrationEvent(area, type);
 		sendEvent(registrationEvent);
+		Event receivedEvent = receiveEvent();
+		if(!(receivedEvent instanceof RegistrationResponseEvent)) throw new IOException();
+		if(!(((RegistrationResponseEvent) receivedEvent).getDeviceId() > 0)) throw new IOException();
+		this.deviceId = ((RegistrationResponseEvent) receivedEvent).getDeviceId();
 	}
 	
 	protected void disconnect() throws IOException {

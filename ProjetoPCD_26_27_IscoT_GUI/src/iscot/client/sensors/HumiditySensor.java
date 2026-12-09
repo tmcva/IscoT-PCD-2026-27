@@ -23,8 +23,9 @@ public class HumiditySensor extends Sensor {
 	 * @throws UnknownHostException 
 	 * @throws NumberFormatException 
 	 * @throws InterruptedException 
+	 * @throws ClassNotFoundException 
 	 */
-	public static void main(String[] args) throws NumberFormatException, InterruptedException {
+	public static void main(String[] args) throws NumberFormatException, InterruptedException, ClassNotFoundException {
 		if(args.length!=3 || !Utils.isValidPort(args[1]) || !Utils.containsArea(args[2])) {
 			System.err.println("Invalid arguments!");
 		}
