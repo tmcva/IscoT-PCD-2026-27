@@ -6,7 +6,10 @@ import java.io.ObjectOutputStream;
 import java.net.InetAddress;
 import java.net.Socket;
 
+import iscot.enums.Areas;
+import iscot.enums.Type;
 import iscot.events.Event;
+import iscot.events.RegistrationEvent;
 
 public abstract class Client {
 	
@@ -31,6 +34,11 @@ public abstract class Client {
 	private void doConnections() throws IOException {
 		in = new ObjectInputStream(socket.getInputStream());
 		out = new ObjectOutputStream(socket.getOutputStream());
+	}
+	
+	protected void register(Areas area, Type type) throws IOException {
+		RegistrationEvent registrationEvent = new RegistrationEvent(area, type);
+		sendEvent(registrationEvent);
 	}
 	
 	protected void disconnect() throws IOException {

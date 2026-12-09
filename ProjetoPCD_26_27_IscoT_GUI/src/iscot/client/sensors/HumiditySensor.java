@@ -9,6 +9,7 @@ import javax.swing.JPanel;
 import iscot.client.Sensor;
 import iscot.client.gui.SensorControl;
 import iscot.enums.Areas;
+import iscot.enums.Type;
 import iscot.events.HumiditySensorEvent;
 import iscot.utils.Utils;
 
@@ -40,7 +41,17 @@ public class HumiditySensor extends Sensor {
 				e.printStackTrace();
 				return;
 			}
-
+			try {
+				humiditySensor.register(area, Type.SENSOR);
+			} catch (IOException e) {
+				e.printStackTrace();
+				try {
+					humiditySensor.disconnect();
+				} catch (IOException e1) {
+					e1.printStackTrace();
+				}
+				return;
+			}
 			JFrame janela = new JFrame("Humidade em "+area);
 			//janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 			humiditySensor.configureWindow(janela);

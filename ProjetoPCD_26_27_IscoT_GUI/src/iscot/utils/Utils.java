@@ -1,7 +1,5 @@
 package iscot.utils;
 
-import java.util.Arrays;
-
 import iscot.enums.Areas;
 
 public class Utils {
