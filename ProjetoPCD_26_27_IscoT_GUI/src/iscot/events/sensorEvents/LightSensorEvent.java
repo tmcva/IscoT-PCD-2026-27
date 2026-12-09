@@ -1,6 +1,7 @@
-package iscot.events;
+package iscot.events.sensorEvents;
 
 import iscot.enums.Areas;
+import iscot.events.SensorEvent;
 
 public class LightSensorEvent extends SensorEvent {
 

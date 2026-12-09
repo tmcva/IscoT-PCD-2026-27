@@ -10,8 +10,7 @@ import iscot.client.Client;
 import iscot.client.gui.IrrigationIcon;
 
 import iscot.enums.Areas;
-
-import iscot.events.AreaIrrigationOrderEvent;
+import iscot.events.orderEvents.AreaIrrigationOrderEvent;
 
 public class Irrigation extends Actuator {
 

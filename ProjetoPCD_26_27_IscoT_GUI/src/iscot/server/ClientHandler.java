@@ -45,18 +45,20 @@ public class ClientHandler extends Thread {
 	
 	private void handleEvent(Event event) throws IOException {
 		if(event instanceof RegistrationEvent) handleRegistration((RegistrationEvent) event);
-		else if(!isRegistred()) throw new IOException();
+		else if(!isRegistered()) throw new IOException("Cliente não registado");
 		System.out.println(event);
 	}
 
 	private void handleRegistration(RegistrationEvent event) throws IOException {
-		if(isRegistred()) throw new IOException();
+		if(isRegistered()) throw new IOException("Cliente já registado");
+		if (event.getClientType() == null || event.getArea() == null) throw new IOException("Registo inválido");
 		this.clientType = ((RegistrationEvent) event).getClientType();
-		this.area = ((RegistrationEvent) event).getArea();
+		this.area = event.getArea();
 		deviceId = registry.generateId();
+		registry.registerClient(deviceId, this);
 	}
 	
-	private boolean isRegistred() {
+	private boolean isRegistered() {
 		return deviceId != 0;
 	}
 	
@@ -77,6 +79,7 @@ public class ClientHandler extends Thread {
 			e.printStackTrace();
 			
 		} finally {
+			if(isRegistered()) registry.unregisterClient(deviceId);
 			try {
 				socket.close();
 				

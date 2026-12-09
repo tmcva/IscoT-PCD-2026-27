@@ -8,7 +8,7 @@ import javax.swing.JPanel;
 import iscot.client.Sensor;
 import iscot.client.gui.SensorControl;
 import iscot.enums.Areas;
-import iscot.events.LightSensorEvent;
+import iscot.events.sensorEvents.LightSensorEvent;
 
 public class LightSensor extends Sensor {
 

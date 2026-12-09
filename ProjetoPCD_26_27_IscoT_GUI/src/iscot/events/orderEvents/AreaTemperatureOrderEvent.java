@@ -1,6 +1,7 @@
-package iscot.events;
+package iscot.events.orderEvents;
 
 import iscot.enums.Areas;
+import iscot.events.HighLevelOrderEvent;
 import iscot.enums.AirConditioningMode;
 
 public class AreaTemperatureOrderEvent extends HighLevelOrderEvent {
