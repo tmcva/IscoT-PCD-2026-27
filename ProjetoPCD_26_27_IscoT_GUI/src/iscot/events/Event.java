@@ -1,8 +1,10 @@
 package iscot.events;
 
+import java.io.Serializable;
+
 import iscot.enums.Areas;
 
-public abstract class Event {
+public abstract class Event implements Serializable {
 
     private final Areas area;
     private final long timestamp;

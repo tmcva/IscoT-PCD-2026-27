@@ -14,6 +14,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+import iscot.client.Actuator;
 import iscot.client.Client;
 import iscot.client.gui.LightIcon;
 import iscot.client.gui.VentilatorIcon;
@@ -23,7 +24,7 @@ import iscot.enums.Type;
 
 import iscot.events.AreaVentilationOrderEvent;
 
-public class Ventilator extends Client{
+public class Ventilator extends Actuator {
 
 	/**
 	 * 

@@ -5,6 +5,7 @@ import java.awt.BorderLayout;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+import iscot.client.Actuator;
 import iscot.client.Client;
 import iscot.client.gui.LightIcon;
 
@@ -12,7 +13,7 @@ import iscot.enums.Areas;
 
 import iscot.events.AreaLightingOrderEvent;
 
-public class Light extends Client{
+public class Light extends Actuator {
 
     public static void main(String[] args) throws NumberFormatException, InterruptedException {
         if(args.length!=3) {

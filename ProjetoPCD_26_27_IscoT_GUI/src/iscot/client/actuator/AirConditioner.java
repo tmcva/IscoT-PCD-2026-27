@@ -5,6 +5,7 @@ import java.awt.BorderLayout;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+import iscot.client.Actuator;
 import iscot.client.Client;
 import iscot.client.gui.ACIcon;
 
@@ -13,7 +14,7 @@ import iscot.enums.AirConditioningMode;
 
 import iscot.events.AreaTemperatureOrderEvent;
 
-public class AirConditioner extends Client{
+public class AirConditioner extends Actuator {
 
     public static void main(String[] args) throws NumberFormatException, InterruptedException {
         if(args.length!=3) {
