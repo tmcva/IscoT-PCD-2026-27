@@ -9,6 +9,7 @@ import iscot.enums.Areas;
 import iscot.enums.Type;
 import iscot.events.Event;
 import iscot.events.RegistrationEvent;
+import iscot.events.RegistrationResponseEvent;
 import iscot.utils.Utils;
 
 public class ClientHandler extends Thread {
@@ -36,10 +37,9 @@ public class ClientHandler extends Thread {
 	private void serve() throws IOException, ClassNotFoundException {
 		while(true) {
 			Object obj = in.readObject();
-			if(obj instanceof Event) {
-				Event event = (Event) obj;
-				handleEvent(event);
-			}
+			if(!(obj instanceof Event)) throw new IOException();
+			Event event = (Event) obj;
+			handleEvent(event);
 		}
 	}
 	
@@ -52,9 +52,11 @@ public class ClientHandler extends Thread {
 	private void handleRegistration(RegistrationEvent event) throws IOException {
 		if(isRegistered()) throw new IOException("Cliente já registado");
 		if (event.getClientType() == null || event.getArea() == null) throw new IOException("Registo inválido");
-		this.clientType = ((RegistrationEvent) event).getClientType();
+		this.clientType = event.getClientType();
 		this.area = event.getArea();
 		deviceId = registry.generateId();
+		RegistrationResponseEvent registrationResponseEvent = new RegistrationResponseEvent(area, deviceId);
+		sendEvent(registrationResponseEvent);
 		registry.registerClient(deviceId, this);
 	}
 	
