@@ -24,7 +24,7 @@ public class HumiditySensor extends Sensor {
 	 * @throws InterruptedException 
 	 */
 	public static void main(String[] args) throws NumberFormatException, InterruptedException {
-		if(args.length!=3 || !Utils.isNumeric(args[1]) || !Utils.containsArea(args[2])) {
+		if(args.length!=3 || !Utils.isValidPort(args[1]) || !Utils.containsArea(args[2])) {
 			System.err.println("Invalid arguments!");
 		}
 		else {
@@ -42,8 +42,8 @@ public class HumiditySensor extends Sensor {
 			}
 
 			JFrame janela = new JFrame("Humidade em "+area);
-			janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-
+			//janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+			humiditySensor.configureWindow(janela);
 			
 			// Criar os componentes gráficos
 			JPanel painel=new JPanel();

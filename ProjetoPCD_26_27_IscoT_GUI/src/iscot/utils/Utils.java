@@ -15,6 +15,11 @@ public class Utils {
         }
     }
 	
+	public static boolean isValidPort(String value) {
+		if(!isNumeric(value)) return false;
+		return (Integer.parseInt(value) <= 65535 && Integer.parseInt(value) > 1024); 
+	}
+	
 	public static boolean containsArea(String value) {
 	    try {
 	        Areas.valueOf(value);

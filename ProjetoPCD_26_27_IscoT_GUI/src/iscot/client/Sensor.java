@@ -1,5 +1,5 @@
 package iscot.client;
 
-public abstract class Sensor extends Client {
+public abstract class Sensor extends GUIClient {
 
 }

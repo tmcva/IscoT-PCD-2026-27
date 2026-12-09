@@ -1,5 +1,5 @@
 package iscot.client;
 
-public abstract class Actuator extends Client {
+public abstract class Actuator extends GUIClient {
 
 }
