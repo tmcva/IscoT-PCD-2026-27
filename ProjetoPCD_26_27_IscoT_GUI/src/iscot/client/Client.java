@@ -19,6 +19,10 @@ public abstract class Client {
 	private Socket socket;
 	private int deviceId = 0;
 	
+	public int getDeviceId() {
+	    return deviceId;
+	}
+	
 	protected void connectToServer(String address, int port) throws IOException {
 	    socket = new Socket(address, port);
 	    try {
@@ -42,8 +46,8 @@ public abstract class Client {
 		RegistrationEvent registrationEvent = new RegistrationEvent(area, type);
 		sendEvent(registrationEvent);
 		Event receivedEvent = receiveEvent();
-		if(!(receivedEvent instanceof RegistrationResponseEvent)) throw new IOException();
-		if(!(((RegistrationResponseEvent) receivedEvent).getDeviceId() > 0)) throw new IOException();
+		if(!(receivedEvent instanceof RegistrationResponseEvent)) throw new IOException("Resposta de registo inválida");
+		if(!(((RegistrationResponseEvent) receivedEvent).getDeviceId() > 0)) throw new IOException("Identificador inválido");
 		this.deviceId = ((RegistrationResponseEvent) receivedEvent).getDeviceId();
 	}
 	

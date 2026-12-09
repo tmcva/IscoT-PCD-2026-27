@@ -44,7 +44,7 @@ public class HumiditySensor extends Sensor {
 			}
 			try {
 				humiditySensor.register(area, Type.SENSOR);
-			} catch (IOException e) {
+			} catch (IOException | ClassNotFoundException e) {
 				e.printStackTrace();
 				try {
 					humiditySensor.disconnect();
@@ -66,7 +66,7 @@ public class HumiditySensor extends Sensor {
 				        HumiditySensorEvent evento =
 				            new HumiditySensorEvent(area, valor);
 
-				        System.out.println(evento);
+				        humiditySensor.publishEvent(evento);
 				    });
 			painel.add(sensorControl,BorderLayout.CENTER);
 			janela.setContentPane(painel);
