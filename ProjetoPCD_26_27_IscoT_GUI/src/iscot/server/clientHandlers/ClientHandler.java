@@ -3,6 +3,7 @@ package iscot.server.clientHandlers;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.lang.reflect.Modifier;
 import java.net.Socket;
 
 import iscot.enums.Areas;
@@ -12,6 +13,8 @@ import iscot.events.HighLevelOrderEvent;
 import iscot.events.SensorEvent;
 import iscot.events.registration.RegistrationEvent;
 import iscot.events.registration.RegistrationResponseEvent;
+import iscot.events.subscription.SubscriptionEvent;
+import iscot.server.topics.TopicKey;
 import iscot.server.topics.TopicManager;
 import iscot.utils.Utils;
 
@@ -91,6 +94,17 @@ public class ClientHandler extends Thread {
 		topicManager.publish(event);
 	}
 	
+	private void handleSubscription(SubscriptionEvent event) throws IOException {
+		if(!(event.getArea() == this.area)) throw new IOException("Miss match na area");
+		Class<? extends Event> eventType = event.getEventType();
+		if(eventType.equals(null)) throw new IOException("Classe de Evento nula");
+		if(Modifier.isAbstract(eventType.getModifiers())) throw new IOException("Classe de Evento abstrata");
+		if(this.clientType.equals(Type.SENSOR)) throw new IOException("Permissão negada");
+		if(this.clientType.equals(Type.DECIDER) && !SensorEvent.class.isAssignableFrom(eventType)) throw new IOException("Permissão negada");
+		if (this.clientType.equals(Type.ACTUATOR) && !HighLevelOrderEvent.class.isAssignableFrom(eventType)) throw new IOException("Permissão negada");
+		TopicKey topicKey = new TopicKey(eventType, area);
+		topicManager.subscribe(topicKey, deviceId);
+	}
 	
 	@Override
 	public void run() {
