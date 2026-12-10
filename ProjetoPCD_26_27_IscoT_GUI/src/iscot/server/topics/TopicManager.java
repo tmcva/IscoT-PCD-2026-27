@@ -1,6 +1,8 @@
 package iscot.server.topics;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import iscot.events.Event;
@@ -24,6 +26,17 @@ public class TopicManager {
 	public void subscribe(TopicKey key, int deviceId) {
 		Topic topic = getOrCreateTopic(key);
 		topic.subscribe(deviceId);
+	}
+	
+	private synchronized List<Topic> getTopicsSnapshot() {
+	    return new ArrayList<>(topics.values());
+	}
+	
+	public void unsubscribeAll(int deviceId) {
+		List<Topic> topicsList = getTopicsSnapshot();
+		for(Topic topic : topicsList) {
+			topic.unsubscribe(deviceId);
+		}
 	}
 	
 }

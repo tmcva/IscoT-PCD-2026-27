@@ -56,6 +56,10 @@ public class ClientHandler extends Thread {
 			handleRegistration((RegistrationEvent) event);
 			return;
 		}
+		else if (event instanceof SubscriptionEvent) {
+		    handleSubscription((SubscriptionEvent) event);
+		    return;
+		}
 		else if(!isRegistered()) throw new IOException("Cliente não registado");
 		handlePublication(event);
 		System.out.println(event);
@@ -97,7 +101,7 @@ public class ClientHandler extends Thread {
 	private void handleSubscription(SubscriptionEvent event) throws IOException {
 		if(!(event.getArea() == this.area)) throw new IOException("Miss match na area");
 		Class<? extends Event> eventType = event.getEventType();
-		if(eventType.equals(null)) throw new IOException("Classe de Evento nula");
+		if(eventType == null) throw new IOException("Classe de Evento nula");
 		if(Modifier.isAbstract(eventType.getModifiers())) throw new IOException("Classe de Evento abstrata");
 		if(this.clientType.equals(Type.SENSOR)) throw new IOException("Permissão negada");
 		if(this.clientType.equals(Type.DECIDER) && !SensorEvent.class.isAssignableFrom(eventType)) throw new IOException("Permissão negada");
@@ -117,7 +121,11 @@ public class ClientHandler extends Thread {
 			e.printStackTrace();
 			
 		} finally {
-			if(isRegistered()) registry.unregisterClient(deviceId);
+			if(isRegistered()) {
+				registry.unregisterClient(deviceId);
+				topicManager.unsubscribeAll(deviceId);
+			}
+			
 			try {
 				socket.close();
 				
