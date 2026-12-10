@@ -1,6 +1,7 @@
-package iscot.events;
+package iscot.events.registration;
 
 import iscot.enums.Areas;
+import iscot.events.Event;
 
 public class RegistrationResponseEvent extends Event {
 

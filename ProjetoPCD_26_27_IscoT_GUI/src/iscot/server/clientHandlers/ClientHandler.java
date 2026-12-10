@@ -1,4 +1,4 @@
-package iscot.server;
+package iscot.server.clientHandlers;
 
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -9,9 +9,9 @@ import iscot.enums.Areas;
 import iscot.enums.Type;
 import iscot.events.Event;
 import iscot.events.HighLevelOrderEvent;
-import iscot.events.RegistrationEvent;
-import iscot.events.RegistrationResponseEvent;
 import iscot.events.SensorEvent;
+import iscot.events.registration.RegistrationEvent;
+import iscot.events.registration.RegistrationResponseEvent;
 import iscot.utils.Utils;
 
 public class ClientHandler extends Thread {

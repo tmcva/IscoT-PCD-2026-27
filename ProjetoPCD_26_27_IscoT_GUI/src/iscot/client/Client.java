@@ -9,8 +9,8 @@ import java.net.Socket;
 import iscot.enums.Areas;
 import iscot.enums.Type;
 import iscot.events.Event;
-import iscot.events.RegistrationEvent;
-import iscot.events.RegistrationResponseEvent;
+import iscot.events.registration.RegistrationEvent;
+import iscot.events.registration.RegistrationResponseEvent;
 
 public abstract class Client {
 	

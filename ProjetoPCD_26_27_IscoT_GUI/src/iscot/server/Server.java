@@ -4,6 +4,9 @@ import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
 
+import iscot.server.clientHandlers.ClientHandler;
+import iscot.server.clientHandlers.ClientRegistry;
+
 public class Server {
 	
 	private static final int PORTO = 8080;

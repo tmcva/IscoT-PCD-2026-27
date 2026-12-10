@@ -1,4 +1,4 @@
-package iscot.server;
+package iscot.server.clientHandlers;
 
 import java.util.HashMap;
 import java.util.Map;

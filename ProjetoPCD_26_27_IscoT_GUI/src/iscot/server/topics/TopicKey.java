@@ -1,4 +1,4 @@
-package iscot.server;
+package iscot.server.topics;
 
 import java.util.Map;
 import java.util.Objects;

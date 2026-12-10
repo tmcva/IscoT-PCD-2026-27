@@ -1,4 +1,4 @@
-package iscot.server;
+package iscot.server.topics;
 
 import java.io.IOException;
 import java.util.HashSet;
@@ -29,8 +29,7 @@ public class Topic {
 		subscribers.add(deviceId);
 	}
 	
-	public synchronized void unsubscribe(int deviceId) throws IOException {
-		if(!subscribers.contains(deviceId)) throw new IOException();
+	public synchronized void unsubscribe(int deviceId) {
 		subscribers.remove(deviceId);
 	}
 	
