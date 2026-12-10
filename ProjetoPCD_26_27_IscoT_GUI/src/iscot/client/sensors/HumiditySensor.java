@@ -1,6 +1,7 @@
 package iscot.client.sensors;
 
 import java.awt.BorderLayout;
+import java.awt.HeadlessException;
 import java.io.IOException;
 
 import javax.swing.JFrame;
@@ -23,9 +24,10 @@ public class HumiditySensor extends Sensor {
 	 * @throws UnknownHostException 
 	 * @throws NumberFormatException 
 	 * @throws InterruptedException 
+	 * @throws HeadlessException 
 	 * @throws ClassNotFoundException 
 	 */
-	public static void main(String[] args) throws NumberFormatException, InterruptedException {
+	public static void main(String[] args) throws NumberFormatException, InterruptedException, HeadlessException {
 		if(args.length!=3 || !Utils.isValidPort(args[1]) || !Utils.containsArea(args[2])) {
 			System.err.println("Invalid arguments!");
 		}
