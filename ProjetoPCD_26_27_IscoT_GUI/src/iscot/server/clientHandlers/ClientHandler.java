@@ -12,6 +12,7 @@ import iscot.events.HighLevelOrderEvent;
 import iscot.events.SensorEvent;
 import iscot.events.registration.RegistrationEvent;
 import iscot.events.registration.RegistrationResponseEvent;
+import iscot.server.topics.TopicManager;
 import iscot.utils.Utils;
 
 public class ClientHandler extends Thread {
@@ -20,14 +21,16 @@ public class ClientHandler extends Thread {
 	private ObjectOutputStream out;
 	private final Socket socket;
 	private final ClientRegistry registry;
+	private final TopicManager topicManager;
 	
 	private int deviceId = 0;
 	private Type clientType = null;
 	private Areas area = null;
 	
-	public ClientHandler(Socket socket, ClientRegistry registry) {
+	public ClientHandler(Socket socket, ClientRegistry registry, TopicManager topicManager) {
 		this.registry = registry;
 		this.socket = socket;
+		this.topicManager = topicManager;
 	}
 	
 	
@@ -85,6 +88,7 @@ public class ClientHandler extends Thread {
 			throw new IOException("Tipo de Evento inválido");
 		}
 		if(event.getArea() != this.area) throw new IOException("Área do evento inválida");
+		topicManager.publish(event);
 	}
 	
 	
