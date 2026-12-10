@@ -12,7 +12,7 @@ public class TopicKey {
 	private final Areas area;
 	
 	
-	private TopicKey(Class<? extends Event> eventType, Areas area) {
+	public TopicKey(Class<? extends Event> eventType, Areas area) {
 		this.eventType = eventType;
 		this.area = area;
 	}
@@ -25,8 +25,11 @@ public class TopicKey {
 		return eventType;
 	}
 	
-	public boolean equals(TopicKey topicKey) {
-		return (this.area == topicKey.getArea() && this.eventType.equals(topicKey.getEventType()));
+	@Override
+	public boolean equals(Object obj) {
+	    if (!(obj instanceof TopicKey)) return false;
+	    TopicKey topicKey = (TopicKey) obj;
+	    return (this.area == topicKey.getArea() && this.eventType.equals(topicKey.getEventType()));
 	}
 	
 	@Override
