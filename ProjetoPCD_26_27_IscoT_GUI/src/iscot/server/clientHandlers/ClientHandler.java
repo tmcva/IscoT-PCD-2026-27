@@ -56,11 +56,11 @@ public class ClientHandler extends Thread {
 			handleRegistration((RegistrationEvent) event);
 			return;
 		}
-		else if (event instanceof SubscriptionEvent) {
+		if(!isRegistered()) throw new IOException("Cliente não registado");
+		if (event instanceof SubscriptionEvent) {
 		    handleSubscription((SubscriptionEvent) event);
 		    return;
 		}
-		else if(!isRegistered()) throw new IOException("Cliente não registado");
 		handlePublication(event);
 		System.out.println(event);
 	}
