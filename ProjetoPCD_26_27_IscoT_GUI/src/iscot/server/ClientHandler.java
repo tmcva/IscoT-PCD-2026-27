@@ -46,7 +46,10 @@ public class ClientHandler extends Thread {
 	}
 	
 	private void handleEvent(Event event) throws IOException {
-		if(event instanceof RegistrationEvent) handleRegistration((RegistrationEvent) event);
+		if(event instanceof RegistrationEvent) {
+			handleRegistration((RegistrationEvent) event);
+			return;
+		}
 		else if(!isRegistered()) throw new IOException("Cliente não registado");
 		handlePublication(event);
 		System.out.println(event);
@@ -76,11 +79,12 @@ public class ClientHandler extends Thread {
 	private void handlePublication(Event event) throws IOException {
 		if(event instanceof SensorEvent) {
 			if(!this.clientType.equals(Type.SENSOR)) throw new IOException("Tipo de Evento Sensor e Cliente não Sensor");
-		}
-		if(event instanceof HighLevelOrderEvent) {
+		} else if(event instanceof HighLevelOrderEvent) {
 			if(!this.clientType.equals(Type.DECIDER)) throw new IOException("Tipo de Evento Order e Cliente não Decisor");
+		} else {
+			throw new IOException("Tipo de Evento inválido");
 		}
-		if(!event.getArea().equals(this.area)) throw new IOException();
+		if(event.getArea() != this.area) throw new IOException("Área do evento inválida");
 	}
 	
 	
