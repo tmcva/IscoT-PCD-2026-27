@@ -1,4 +1,4 @@
-package iscot.events.sensorEvents;
+package iscot.events.sensor;
 
 import iscot.enums.Areas;
 import iscot.events.SensorEvent;

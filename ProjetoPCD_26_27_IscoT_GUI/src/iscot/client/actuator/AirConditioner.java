@@ -10,7 +10,7 @@ import iscot.client.Client;
 import iscot.client.gui.ACIcon;
 
 import iscot.enums.Areas;
-import iscot.events.orderEvents.AreaTemperatureOrderEvent;
+import iscot.events.order.AreaTemperatureOrderEvent;
 import iscot.enums.AirConditioningMode;
 
 public class AirConditioner extends Actuator {

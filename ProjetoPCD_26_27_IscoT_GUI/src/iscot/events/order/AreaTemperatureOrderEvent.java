@@ -1,4 +1,4 @@
-package iscot.events.orderEvents;
+package iscot.events.order;
 
 import iscot.enums.Areas;
 import iscot.events.HighLevelOrderEvent;

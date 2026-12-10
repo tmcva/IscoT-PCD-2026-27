@@ -10,7 +10,7 @@ import iscot.client.Client;
 import iscot.client.gui.LightIcon;
 
 import iscot.enums.Areas;
-import iscot.events.orderEvents.AreaLightingOrderEvent;
+import iscot.events.order.AreaLightingOrderEvent;
 
 public class Light extends Actuator {
 

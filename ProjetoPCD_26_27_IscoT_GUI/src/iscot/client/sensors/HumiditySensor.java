@@ -11,7 +11,7 @@ import iscot.client.Sensor;
 import iscot.client.gui.SensorControl;
 import iscot.enums.Areas;
 import iscot.enums.Type;
-import iscot.events.sensorEvents.HumiditySensorEvent;
+import iscot.events.sensor.HumiditySensorEvent;
 import iscot.utils.Utils;
 
 public class HumiditySensor extends Sensor {

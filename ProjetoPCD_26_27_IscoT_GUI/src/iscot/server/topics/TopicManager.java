@@ -21,4 +21,9 @@ public class TopicManager {
 		topic.publish(event);
 	}
 	
+	public void subscribe(TopicKey key, int deviceId) {
+		Topic topic = getOrCreateTopic(key);
+		topic.subscribe(deviceId);
+	}
+	
 }

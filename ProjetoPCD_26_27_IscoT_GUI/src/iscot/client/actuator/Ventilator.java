@@ -21,7 +21,7 @@ import iscot.client.gui.VentilatorIcon;
 
 import iscot.enums.Areas;
 import iscot.enums.Type;
-import iscot.events.orderEvents.AreaVentilationOrderEvent;
+import iscot.events.order.AreaVentilationOrderEvent;
 
 public class Ventilator extends Actuator {
 
