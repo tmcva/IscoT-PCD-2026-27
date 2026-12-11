@@ -39,7 +39,7 @@ public class HumiditySensor extends Sensor {
 			HumiditySensor humiditySensor = new HumiditySensor();
 			
 			try {
-			    humiditySensor.connectToServer(serverAddr, port);
+			    humiditySensor.connectToServer(serverAddr, port); 
 			    humiditySensor.register(area, Type.SENSOR);
 
 			} catch (IOException | ClassNotFoundException e) {

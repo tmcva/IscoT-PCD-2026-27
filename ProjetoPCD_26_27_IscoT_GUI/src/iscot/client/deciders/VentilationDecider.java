@@ -6,6 +6,9 @@ import iscot.client.Decider;
 import iscot.enums.Areas;
 import iscot.enums.Type;
 import iscot.events.Event;
+import iscot.events.HighLevelOrderEvent;
+import iscot.events.SensorEvent;
+import iscot.events.order.AreaVentilationOrderEvent;
 import iscot.events.sensor.HumiditySensorEvent;
 import iscot.utils.Utils;
 
@@ -51,6 +54,14 @@ public class VentilationDecider extends Decider {
 		        e.printStackTrace();
 		    }
 		}
+	}
+
+	@Override
+	protected HighLevelOrderEvent decide(SensorEvent event) throws IOException {
+		if(!(event instanceof HumiditySensorEvent)) throw new IOException();
+		HumiditySensorEvent humiditySensorEvent = (HumiditySensorEvent) event;
+		double humidityLevel = humiditySensorEvent.getHumidity();
+		return new AreaVentilationOrderEvent(event.getArea() , (humidityLevel > humidityThreshold));
 	}
 	
 }
