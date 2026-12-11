@@ -14,9 +14,28 @@ public class Utils {
         }
     }
 	
+	public static boolean isDouble(String str) {
+        try {
+        	Double.parseDouble(str);
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+	
 	public static boolean isValidPort(String value) {
 		if(!isNumeric(value)) return false;
 		return (Integer.parseInt(value) <= 65535 && Integer.parseInt(value) > 1024); 
+	}
+	
+	public static boolean isValidPercentage(String value) {
+		if(!isDouble(value)) return false;
+		if(!Double.isFinite(Double.parseDouble(value))) return false;
+		return (Double.parseDouble(value) <= 100 && Double.parseDouble(value) >= 0); 
+	}
+	
+	public static boolean isValidHumidity(String value) {
+		return isValidPercentage(value);
 	}
 	
 	public static boolean containsArea(String value) {

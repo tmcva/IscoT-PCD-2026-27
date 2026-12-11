@@ -5,6 +5,7 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.InetAddress;
 import java.net.Socket;
+import iscot.events.subscription.SubscriptionEvent;
 
 import iscot.enums.Areas;
 import iscot.enums.Type;
@@ -72,5 +73,9 @@ public abstract class Client {
 		throw new IOException("Evento inválido");
 	}
 		
+	protected void subscribe(Areas area, Class<? extends Event> eventType) throws IOException {
+		SubscriptionEvent subscriptionEvent = new SubscriptionEvent(area, eventType);
+		sendEvent(subscriptionEvent);
+	}
 	
 }

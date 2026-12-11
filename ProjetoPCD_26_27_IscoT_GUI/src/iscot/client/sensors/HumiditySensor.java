@@ -34,10 +34,10 @@ public class HumiditySensor extends Sensor {
 		else {
 			String serverAddr = args[0];
 			int port = Integer.parseInt(args[1]);
-			
 			Areas area=Areas.valueOf(args[2]);
 			
 			HumiditySensor humiditySensor = new HumiditySensor();
+			
 			try {
 				humiditySensor.connectToServer(serverAddr, port);
 			} catch (IOException e) {
