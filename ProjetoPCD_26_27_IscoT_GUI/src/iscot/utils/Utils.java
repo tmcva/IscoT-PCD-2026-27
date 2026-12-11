@@ -30,8 +30,9 @@ public class Utils {
 	
 	public static boolean isValidPercentage(String value) {
 		if(!isDouble(value)) return false;
-		if(!Double.isFinite(Double.parseDouble(value))) return false;
-		return (Double.parseDouble(value) <= 100 && Double.parseDouble(value) >= 0); 
+		double percentage = Double.parseDouble(value);
+		if(!Double.isFinite(percentage)) return false;
+		return (percentage <= 100 && percentage >= 0); 
 	}
 	
 	public static boolean isValidHumidity(String value) {

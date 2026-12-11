@@ -39,21 +39,17 @@ public class HumiditySensor extends Sensor {
 			HumiditySensor humiditySensor = new HumiditySensor();
 			
 			try {
-				humiditySensor.connectToServer(serverAddr, port);
-			} catch (IOException e) {
-				e.printStackTrace();
-				return;
-			}
-			try {
-				humiditySensor.register(area, Type.SENSOR);
+			    humiditySensor.connectToServer(serverAddr, port);
+			    humiditySensor.register(area, Type.SENSOR);
+
 			} catch (IOException | ClassNotFoundException e) {
-				e.printStackTrace();
-				try {
-					humiditySensor.disconnect();
-				} catch (IOException e1) {
-					e1.printStackTrace();
-				}
-				return;
+			    e.printStackTrace();
+			    try {
+			        humiditySensor.disconnect();
+			    } catch (IOException e1) {
+			        e1.printStackTrace();
+			    }
+			    return;
 			}
 			JFrame janela = new JFrame("Humidade em "+area);
 			//janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
