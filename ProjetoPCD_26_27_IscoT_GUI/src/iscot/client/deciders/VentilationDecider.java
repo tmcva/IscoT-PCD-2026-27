@@ -5,7 +5,6 @@ import java.io.IOException;
 import iscot.client.Decider;
 import iscot.enums.Areas;
 import iscot.enums.Type;
-import iscot.events.Event;
 import iscot.events.HighLevelOrderEvent;
 import iscot.events.SensorEvent;
 import iscot.events.order.AreaVentilationOrderEvent;
@@ -39,10 +38,7 @@ public class VentilationDecider extends Decider {
 
 		    ventilationDecider.subscribe(area, HumiditySensorEvent.class);
 
-		    while (true) {
-		        Event event = ventilationDecider.receiveEvent();
-		        System.out.println(event);
-		    }
+		    ventilationDecider.processEvents();
 
 		} catch (IOException | ClassNotFoundException e) {
 		    e.printStackTrace();
@@ -57,8 +53,8 @@ public class VentilationDecider extends Decider {
 	}
 
 	@Override
-	protected HighLevelOrderEvent decide(SensorEvent event) throws IOException {
-		if(!(event instanceof HumiditySensorEvent)) throw new IOException();
+	protected HighLevelOrderEvent decide(SensorEvent event) {
+		if(!(event instanceof HumiditySensorEvent)) throw new IllegalArgumentException("Tipo de Evento diferente de HimidityEvent");
 		HumiditySensorEvent humiditySensorEvent = (HumiditySensorEvent) event;
 		double humidityLevel = humiditySensorEvent.getHumidity();
 		return new AreaVentilationOrderEvent(event.getArea() , (humidityLevel > humidityThreshold));
