@@ -10,6 +10,7 @@ import iscot.client.Client;
 import iscot.client.gui.ACIcon;
 
 import iscot.enums.Areas;
+import iscot.events.HighLevelOrderEvent;
 import iscot.events.order.AreaTemperatureOrderEvent;
 import iscot.enums.AirConditioningMode;
 
@@ -59,4 +60,10 @@ public class AirConditioner extends Actuator {
             airConditioner.setTemperatura(evento.getTemperatura());
         }
     }
+
+	@Override
+	protected void executeOrder(HighLevelOrderEvent event) {
+		// TODO Auto-generated method stub
+		
+	}
 }

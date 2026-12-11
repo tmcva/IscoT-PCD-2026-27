@@ -10,6 +10,7 @@ import iscot.client.Client;
 import iscot.client.gui.LightIcon;
 
 import iscot.enums.Areas;
+import iscot.events.HighLevelOrderEvent;
 import iscot.events.order.AreaLightingOrderEvent;
 
 public class Light extends Actuator {
@@ -54,4 +55,10 @@ public class Light extends Actuator {
             light.setLigada(evento.isLigada());
         }
     }
+
+	@Override
+	protected void executeOrder(HighLevelOrderEvent event) {
+		// TODO Auto-generated method stub
+		
+	}
 }

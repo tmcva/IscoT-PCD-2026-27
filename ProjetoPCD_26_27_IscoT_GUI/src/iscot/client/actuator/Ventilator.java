@@ -1,30 +1,21 @@
 package iscot.client.actuator;
 
 import java.awt.BorderLayout;
-import java.awt.GridLayout;
-
 import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-
-import java.net.Socket;
 import java.net.UnknownHostException;
 
-import javax.swing.BorderFactory;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 import iscot.client.Actuator;
-import iscot.client.Client;
-import iscot.client.gui.LightIcon;
 import iscot.client.gui.VentilatorIcon;
-
 import iscot.enums.Areas;
-import iscot.enums.Type;
+import iscot.events.HighLevelOrderEvent;
 import iscot.events.order.AreaVentilationOrderEvent;
 
 public class Ventilator extends Actuator {
-
+	
+	private final static VentilatorIcon ventilator = new VentilatorIcon();
 	/**
 	 * 
 	 * @param server address and port
@@ -35,6 +26,16 @@ public class Ventilator extends Actuator {
 	 * @throws InterruptedException 
 	 * @throws ClassNotFoundException 
 	 */
+
+	
+	@Override
+	protected void executeOrder(HighLevelOrderEvent event) {
+		if(!(event instanceof AreaVentilationOrderEvent)) throw new IllegalArgumentException();
+		AreaVentilationOrderEvent areaVentilationOrderEvent = (AreaVentilationOrderEvent) event;
+		ventilator.setLigado(areaVentilationOrderEvent.isLigado());
+	}
+	
+	
 	public static void main(String[] args) throws NumberFormatException, UnknownHostException, IOException, InterruptedException, ClassNotFoundException {
 		if(args.length!=3) {
 			System.err.println("Invalid arguments!");
@@ -53,7 +54,8 @@ public class Ventilator extends Actuator {
 			// Criar os componentes gráficos
 			JPanel painel=new JPanel();
 			painel.setLayout(new BorderLayout());
-			VentilatorIcon ventilator = new VentilatorIcon();
+			//VentilatorIcon ventilator = new VentilatorIcon();
+			
 			painel.add(ventilator,BorderLayout.CENTER);
 			janela.setContentPane(painel);
 			janela.setLocation(600, 400);
@@ -79,4 +81,5 @@ public class Ventilator extends Actuator {
 
 		}
 	}
+
 }

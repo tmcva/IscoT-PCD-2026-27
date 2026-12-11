@@ -40,7 +40,7 @@ public class VentilationDecider extends Decider {
 
 		    ventilationDecider.processEvents();
 
-		} catch (IOException | ClassNotFoundException e) {
+		} catch (IOException | ClassNotFoundException | IllegalArgumentException e) {
 		    e.printStackTrace();
 
 		} finally {
@@ -54,7 +54,7 @@ public class VentilationDecider extends Decider {
 
 	@Override
 	protected HighLevelOrderEvent decide(SensorEvent event) {
-		if(!(event instanceof HumiditySensorEvent)) throw new IllegalArgumentException("Tipo de Evento diferente de HimidityEvent");
+		if(!(event instanceof HumiditySensorEvent)) throw new IllegalArgumentException("Tipo de Evento diferente de HumidityEvent");
 		HumiditySensorEvent humiditySensorEvent = (HumiditySensorEvent) event;
 		double humidityLevel = humiditySensorEvent.getHumidity();
 		return new AreaVentilationOrderEvent(event.getArea() , (humidityLevel > humidityThreshold));

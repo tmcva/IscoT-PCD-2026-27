@@ -10,6 +10,7 @@ import iscot.client.Client;
 import iscot.client.gui.IrrigationIcon;
 
 import iscot.enums.Areas;
+import iscot.events.HighLevelOrderEvent;
 import iscot.events.order.AreaIrrigationOrderEvent;
 
 public class Irrigation extends Actuator {
@@ -60,4 +61,10 @@ public class Irrigation extends Actuator {
             irrigation.setAtiva(evento.isAtiva());
         }
     }
+
+	@Override
+	protected void executeOrder(HighLevelOrderEvent event) {
+		// TODO Auto-generated method stub
+		
+	}
 }
