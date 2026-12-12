@@ -17,11 +17,19 @@ public class Irrigation extends Actuator {
 	private final IrrigationIcon irrigationIcon = new IrrigationIcon();
 	private final int zone;
 	private boolean ativa = false;
+	private Thread irrigationTimer;
 	
 	public Irrigation(int zone) {
 	    this.zone = zone;
 	    irrigationIcon.setZona(zone);
 	    irrigationIcon.setDuracao(0);
+	}
+	
+	private synchronized void stopIrrigation() {
+		if(!ativa) return;
+		ativa = false;
+		 irrigationIcon.setAtiva(ativa);
+		 addHistory("Rega desligada");
 	}
 	
 	@Override
