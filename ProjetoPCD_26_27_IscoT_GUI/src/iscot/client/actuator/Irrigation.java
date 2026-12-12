@@ -28,8 +28,27 @@ public class Irrigation extends Actuator {
 	private synchronized void stopIrrigation() {
 		if(!ativa) return;
 		ativa = false;
-		 irrigationIcon.setAtiva(ativa);
-		 addHistory("Rega desligada");
+	    irrigationIcon.setDuracao(0);
+	    irrigationIcon.setAtiva(ativa);
+	 	addHistory("Rega desligada");
+	}
+	
+	private synchronized void startIrrigationTimer(int duration) { //criar uma thread para ligar a rega e contar até ser interrompido
+	    irrigationTimer = new Thread(() -> {
+	        try {
+	            Thread.sleep(duration * 1000L);
+	        } catch (InterruptedException e) {
+	            return;
+	        }
+	        synchronized (this) {
+	            if (Thread.currentThread() != irrigationTimer) return;
+
+	            stopIrrigation();
+	            irrigationTimer = null;
+	        }
+	    });
+
+	    irrigationTimer.start();
 	}
 	
 	@Override
