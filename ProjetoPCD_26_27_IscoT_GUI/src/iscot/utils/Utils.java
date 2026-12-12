@@ -78,13 +78,11 @@ public class Utils {
 	
 	public static boolean isValidTemperature(String value) {
 		if(!isDouble(value))return false;
-		double temperature = Double.parseDouble(value);
-		if(!Double.isFinite(temperature)) return false;
-		return temperature <= 30 && temperature >= 16 && temperature % 0.5 == 0;
+		return isValidTemperature(Double.parseDouble(value));
 	}
 
 	public static boolean isValidTemperature(double target) {
-		return Double.isFinite(target) && target >= 16 || target <= 30;
+		return Double.isFinite(target) && target >= 16 && target <= 30 && target % 0.5 == 0;
 	}
 	
 }
