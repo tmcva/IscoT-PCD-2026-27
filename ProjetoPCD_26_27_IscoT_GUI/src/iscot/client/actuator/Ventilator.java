@@ -2,7 +2,6 @@ package iscot.client.actuator;
 
 import java.awt.BorderLayout;
 import java.io.IOException;
-import java.net.UnknownHostException;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -19,16 +18,6 @@ import iscot.utils.Utils;
 public class Ventilator extends Actuator {
 	
 	private final VentilatorIcon ventilatorIcon = new VentilatorIcon();
-	/**
-	 * 
-	 * @param server address and port
-	 * @param roomName: string
-	 * @throws IOException 
-	 * @throws UnknownHostException 
-	 * @throws NumberFormatException 
-	 * @throws InterruptedException 
-	 * @throws ClassNotFoundException 
-	 */
 	private boolean ligado = false;
 	
 	@Override
@@ -36,8 +25,9 @@ public class Ventilator extends Actuator {
 		if(!(event instanceof AreaVentilationOrderEvent)) throw new IllegalArgumentException("Esperado um AreaVentilationOrderEvent");
 		AreaVentilationOrderEvent areaVentilationOrderEvent = (AreaVentilationOrderEvent) event;
 		boolean novoEstado = areaVentilationOrderEvent.isLigado();
-		if(areaVentilationOrderEvent.isLigado() == novoEstado) return;
-		ventilatorIcon.setLigado(areaVentilationOrderEvent.isLigado());
+		if(ligado == novoEstado) return;
+		ligado = novoEstado;
+		ventilatorIcon.setLigado(ligado);
 		if(ligado) {
 		    addHistory("Ventilador ligado");
 		} else {
