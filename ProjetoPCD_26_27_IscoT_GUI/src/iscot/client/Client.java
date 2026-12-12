@@ -8,6 +8,8 @@ import java.net.Socket;
 import iscot.enums.Areas;
 import iscot.enums.Type;
 import iscot.events.Event;
+import iscot.events.delivery.ConsumptionConfirmationEvent;
+import iscot.events.delivery.DeliveryEvent;
 import iscot.events.registration.RegistrationEvent;
 import iscot.events.registration.RegistrationResponseEvent;
 import iscot.events.subscription.SubscriptionEvent;
@@ -75,6 +77,17 @@ public abstract class Client {
 	protected void subscribe(Areas area, Class<? extends Event> eventType) throws IOException {
 		SubscriptionEvent subscriptionEvent = new SubscriptionEvent(area, eventType);
 		sendEvent(subscriptionEvent);
+	}
+	
+	protected DeliveryEvent receiveDelivery() throws IOException, ClassNotFoundException {
+		Event event = receiveEvent();
+		if(!(event instanceof DeliveryEvent)) throw new IOException("Evento não é do tipo DeliveryEvent");
+		return (DeliveryEvent) event;
+	}
+	
+	protected void confirmConsumption(DeliveryEvent delivery) throws IOException {
+		ConsumptionConfirmationEvent consumptionConfirmationEvent = new ConsumptionConfirmationEvent(delivery);
+		sendEvent(consumptionConfirmationEvent);
 	}
 	
 }
