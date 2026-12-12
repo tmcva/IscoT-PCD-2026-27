@@ -6,7 +6,6 @@ import java.io.IOException;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
-
 import iscot.client.Actuator;
 import iscot.client.gui.LightIcon;
 import iscot.enums.Areas;
