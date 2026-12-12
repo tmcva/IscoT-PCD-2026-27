@@ -11,16 +11,20 @@ public class TopicDelivery {
 	private final Set<Integer> subscribers;
 	private final Set<Integer> pendingSubscribers;
 	private final ModifiedCountdownLatch latch;
+	private final long deliveryId;
 	
-	public TopicDelivery(Event event, Set<Integer> subscribers) {
+	public TopicDelivery(Event event, Set<Integer> subscribers, long deliveryId) {
 		this.event = event;
 		this.subscribers = new HashSet<>(subscribers);
 		this.pendingSubscribers = new HashSet<>(subscribers);
 		this.latch = new ModifiedCountdownLatch(subscribers.size());
-		
-		
+		this.deliveryId = deliveryId;
 	}
 	
+	public long getDeliveryId() {
+		return deliveryId;
+	}
+
 	public Event getEvent() {
 		return event;
 	}
@@ -28,15 +32,7 @@ public class TopicDelivery {
 	public Set<Integer> getSubscribers() {
 		return new HashSet<>(subscribers);
 	}
-
-	public Set<Integer> getPendingSubscribers() {
-		return pendingSubscribers;
-	}
 	
-	public ModifiedCountdownLatch getLatch() {
-		return latch;
-	}
-	 
 	public synchronized void confirm(int deviceId) {
 		if(pendingSubscribers.remove(deviceId)) latch.countdown();
 	}
