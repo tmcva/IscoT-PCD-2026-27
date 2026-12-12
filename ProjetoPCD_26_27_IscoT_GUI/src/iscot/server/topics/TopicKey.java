@@ -1,6 +1,5 @@
 package iscot.server.topics;
 
-import java.util.Map;
 import java.util.Objects;
 
 import iscot.enums.Areas;

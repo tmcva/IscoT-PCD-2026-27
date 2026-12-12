@@ -1,6 +1,5 @@
 package iscot.server.topics;
 
-import java.io.IOException;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.Queue;
@@ -23,14 +22,24 @@ public class Topic {
 	
 	public synchronized void publish(Event event) {
 		events.add(event);
+		notifyAll();
 	}
 	
 	public synchronized void subscribe(int deviceId) {
 		subscribers.add(deviceId);
+		notifyAll();
 	}
 	
 	public synchronized void unsubscribe(int deviceId) {
 		subscribers.remove(deviceId);
+	}
+	
+	public synchronized TopicDelivery awaitDelivery() throws InterruptedException {
+		while(events.isEmpty() || subscribers.isEmpty()) {
+			wait();
+		}
+		Event event = events.peek();
+		return new TopicDelivery(event, subscribers);
 	}
 	
 }

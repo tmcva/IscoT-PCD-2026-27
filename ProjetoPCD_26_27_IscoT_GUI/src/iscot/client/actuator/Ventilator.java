@@ -38,6 +38,7 @@ public class Ventilator extends Actuator {
 		ventilatorIcon.setLigado(areaVentilationOrderEvent.isLigado());
 	}
 	
+	@Override
 	protected void createGUI(Areas area) {
 		JFrame janela = new JFrame("Ventilador em " + area);
 
@@ -54,7 +55,7 @@ public class Ventilator extends Actuator {
 	    janela.setVisible(true);
 	}
 	
-	public static void main(String[] args) throws NumberFormatException, UnknownHostException, IOException, InterruptedException, ClassNotFoundException {
+	public static void main(String[] args) {
 		if(args.length!=3 || !Utils.isValidPort(args[1]) || !Utils.containsArea(args[2])) {
 			System.err.println("Invalid arguments!");
 		}
