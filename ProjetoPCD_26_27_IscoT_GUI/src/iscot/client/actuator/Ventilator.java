@@ -29,13 +29,20 @@ public class Ventilator extends Actuator {
 	 * @throws InterruptedException 
 	 * @throws ClassNotFoundException 
 	 */
-
+	private boolean ligado = false;
 	
 	@Override
 	protected void executeOrder(HighLevelOrderEvent event) {
 		if(!(event instanceof AreaVentilationOrderEvent)) throw new IllegalArgumentException("Esperado um AreaVentilationOrderEvent");
 		AreaVentilationOrderEvent areaVentilationOrderEvent = (AreaVentilationOrderEvent) event;
+		boolean novoEstado = areaVentilationOrderEvent.isLigado();
+		if(areaVentilationOrderEvent.isLigado() == novoEstado) return;
 		ventilatorIcon.setLigado(areaVentilationOrderEvent.isLigado());
+		if(ligado) {
+		    addHistory("Ventilador ligado");
+		} else {
+		    addHistory("Ventilador desligado");
+		}
 	}
 	
 	@Override
@@ -48,7 +55,8 @@ public class Ventilator extends Actuator {
 	    painel.setLayout(new BorderLayout());
 
 	    painel.add(ventilatorIcon, BorderLayout.CENTER);
-
+	    painel.add(createHistoryPanel(), BorderLayout.SOUTH);
+	    
 	    janela.setContentPane(painel);
 	    janela.setLocation(600, 400);
 	    janela.pack();
