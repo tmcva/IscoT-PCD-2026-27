@@ -47,7 +47,7 @@ public class Topic {
 	
 	public synchronized void completeDelivery(TopicDelivery delivery) {
 		if(currentDelivery == null) throw new IllegalStateException("Não há deliveries a decorrer");
-		if (events.peek() != delivery.getEvent()) throw new IllegalStateException("A entrega não corresponde ao evento atual");
+		if (currentDelivery != delivery) throw new IllegalStateException("A entrega não corresponde à entrega atual");
 		events.poll();
 		currentDelivery = null;
 		notifyAll();

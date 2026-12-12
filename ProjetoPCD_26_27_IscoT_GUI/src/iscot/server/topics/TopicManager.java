@@ -16,6 +16,10 @@ public class TopicManager {
 		this.registry = registry;
 	}
 
+	private synchronized Topic getTopic(TopicKey key) {
+		return topics.get(key);
+	}
+	
 	private synchronized Topic getOrCreateTopic(TopicKey key) {
 		if (topics.containsKey(key)) return topics.get(key);
 		Topic topic = new Topic(key);
@@ -45,6 +49,12 @@ public class TopicManager {
 		for(Topic topic : topicsList) {
 			topic.unsubscribe(deviceId);
 		}
+	}
+	
+	public void confirmDelivery(TopicKey key, long deliveryId, int deviceId) {
+		Topic topic = getTopic(key);
+		if(topic == null) return;
+		confirmDelivery(key, deliveryId, deviceId);
 	}
 	
 }

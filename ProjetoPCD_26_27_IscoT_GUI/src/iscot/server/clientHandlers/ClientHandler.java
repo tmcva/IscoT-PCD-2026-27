@@ -11,12 +11,12 @@ import iscot.enums.Type;
 import iscot.events.Event;
 import iscot.events.HighLevelOrderEvent;
 import iscot.events.SensorEvent;
+import iscot.events.delivery.ConsumptionConfirmationEvent;
 import iscot.events.registration.RegistrationEvent;
 import iscot.events.registration.RegistrationResponseEvent;
 import iscot.events.subscription.SubscriptionEvent;
 import iscot.server.topics.TopicKey;
 import iscot.server.topics.TopicManager;
-import iscot.utils.Utils;
 
 public class ClientHandler extends Thread {
 	
@@ -61,6 +61,10 @@ public class ClientHandler extends Thread {
 		    handleSubscription((SubscriptionEvent) event);
 		    return;
 		}
+		if(event instanceof ConsumptionConfirmationEvent) {
+			handleConsumptionConfirmation((ConsumptionConfirmationEvent) event);
+			return;
+		}
 		handlePublication(event);
 		System.out.println(event);
 	}
@@ -99,16 +103,26 @@ public class ClientHandler extends Thread {
 	}
 	
 	private void handleSubscription(SubscriptionEvent event) throws IOException {
-		if(!(event.getArea() == this.area)) throw new IOException("Miss match na area");
-		Class<? extends Event> eventType = event.getEventType();
-		if(eventType == null) throw new IOException("Classe de Evento nula");
-		if(Modifier.isAbstract(eventType.getModifiers())) throw new IOException("Classe de Evento abstrata");
-		if(this.clientType.equals(Type.SENSOR)) throw new IOException("Permissão negada");
-		if(this.clientType.equals(Type.DECIDER) && !SensorEvent.class.isAssignableFrom(eventType)) throw new IOException("Permissão negada");
-		if (this.clientType.equals(Type.ACTUATOR) && !HighLevelOrderEvent.class.isAssignableFrom(eventType)) throw new IOException("Permissão negada");
-		TopicKey topicKey = new TopicKey(eventType, area);
-		topicManager.subscribe(topicKey, deviceId);
+		validateConsumptionPermissions(event.getArea(), event.getEventType());
+	    TopicKey topicKey = new TopicKey(event.getEventType(), area);
+	    topicManager.subscribe(topicKey, deviceId);
 	}
+	
+	private void handleConsumptionConfirmation(ConsumptionConfirmationEvent event) throws IOException {
+		validateConsumptionPermissions(event.getArea(), event.getEventType());
+		TopicKey topicKey = new TopicKey(event.getClass(), area);
+		topicManager.confirmDelivery(topicKey, event.getDeliveryId(), deviceId);
+	}
+	
+	private void validateConsumptionPermissions(Areas area, Class<? extends Event> eventType) throws IOException {
+		if(area != this.area) throw new IOException("Área inválida");
+	    if(eventType == null) throw new IOException("Classe de Evento nula");
+	    if(Modifier.isAbstract(eventType.getModifiers())) throw new IOException("Classe de Evento abstrata");
+	    if(this.clientType.equals(Type.SENSOR)) throw new IOException("Permissão negada");
+	    if(this.clientType.equals(Type.DECIDER) && !SensorEvent.class.isAssignableFrom(eventType)) throw new IOException("Permissão negada");
+	    if(this.clientType.equals(Type.ACTUATOR) && !HighLevelOrderEvent.class.isAssignableFrom(eventType)) throw new IOException("Permissão negada");
+	}
+	
 	
 	@Override
 	public void run() {
