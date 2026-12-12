@@ -1,15 +1,17 @@
 package iscot.client.actuator;
 
 import java.awt.BorderLayout;
-
+import java.io.IOException;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
-
+import javax.swing.SwingUtilities;
 import iscot.client.Actuator;
 import iscot.client.gui.IrrigationIcon;
 import iscot.enums.Areas;
+import iscot.enums.Type;
 import iscot.events.HighLevelOrderEvent;
 import iscot.events.order.AreaIrrigationOrderEvent;
+import iscot.utils.Utils;
 
 public class Irrigation extends Actuator {
 	private final IrrigationIcon irrigationIcon = new IrrigationIcon();
@@ -19,6 +21,7 @@ public class Irrigation extends Actuator {
 	public Irrigation(int zone) {
 	    this.zone = zone;
 	    irrigationIcon.setZona(zone);
+	    irrigationIcon.setDuracao(0);
 	}
 	
 	@Override
@@ -40,55 +43,58 @@ public class Irrigation extends Actuator {
 	
 	@Override
 	protected void createGUI(Areas area) {
-		// TODO Auto-generated method stub
-		
+	    JFrame janela = new JFrame("Rega em " + area + " - Zona " + zone);
+
+	    configureWindow(janela);
+
+	    JPanel painel = new JPanel();
+	    painel.setLayout(new BorderLayout());
+
+	    painel.add(irrigationIcon, BorderLayout.CENTER);
+	    painel.add(createHistoryPanel(), BorderLayout.SOUTH);
+
+	    janela.setContentPane(painel);
+	    janela.setLocation(600, 400);
+	    janela.pack();
+	    janela.setVisible(true);
 	}
 	
-    public static void main(String[] args) throws NumberFormatException, InterruptedException {
-        if(args.length!=3) {
-            System.err.println("Invalid arguments!");
-        }
-        else {
-            // TODO connect to the server
+	
+	public static void main(String[] args) {
+	    if (args.length != 4 || !Utils.isValidPort(args[1])
+	            || !Utils.containsArea(args[2]) || !Utils.isValidZone(args[3])) {
+	        System.err.println("Invalid arguments!");
+	        return;
+	    }
 
-            // TODO register with the server
-            Areas area=Areas.valueOf(args[2]);
+	    String serverAddr = args[0];
+	    int port = Integer.parseInt(args[1]);
+	    Areas area = Areas.valueOf(args[2]);
+	    int zone = Integer.parseInt(args[3]);
 
-            JFrame janela = new JFrame("Rega em "+area);
-            janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+	    Irrigation irrigation = new Irrigation(zone);
 
-            // Criar os componentes gráficos
-            JPanel painel=new JPanel();
-            painel.setLayout(new BorderLayout());
+	    try {
+	        irrigation.connectToServer(serverAddr, port);
 
-            IrrigationIcon irrigation = new IrrigationIcon();
+	        irrigation.register(area, Type.ACTUATOR);
 
-            painel.add(irrigation,BorderLayout.CENTER);
-            janela.setContentPane(painel);
-            janela.setLocation(600, 400);
-            janela.setMinimumSize(janela.getSize());
-            janela.pack();
-            janela.setVisible(true);
+	        irrigation.subscribe(area, AreaIrrigationOrderEvent.class);
 
-            Thread.sleep(5000);
+	        SwingUtilities.invokeLater(() -> irrigation.createGUI(area));
 
-            // TODO: receive and handle messages from server
+	        irrigation.processEvents();
 
-            // Simular a receção de uma ordem
-            AreaIrrigationOrderEvent evento =
-                    new AreaIrrigationOrderEvent(
-                            area,
-                            true,
-                            2,
-                            10);
+	    } catch (IOException | ClassNotFoundException | IllegalArgumentException e) {
+	        e.printStackTrace();
 
-            System.out.println(evento);
-
-            // Aplicar a ordem ao componente gráfico
-            irrigation.setZona(evento.getZona());
-            irrigation.setDuracao(evento.getDuracao());
-            irrigation.setAtiva(evento.isAtiva());
-        }
-    }
+	    } finally {
+	        try {
+	            irrigation.disconnect();
+	        } catch (IOException e) {
+	            e.printStackTrace();
+	        }
+	    }
+	}
 
 }
