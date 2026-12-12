@@ -64,4 +64,17 @@ public class Utils {
 	    return (light <= 1000 && light >= 0);
 	}
 	
+	public static boolean isValidZone(String value) {
+	    if(!isNumeric(value)) return false;
+	    int zone = Integer.parseInt(value);
+	    return (zone >= 1 && zone <= 3);
+	}
+	
+	public static boolean isValidDuration(String value) {
+	    if(!isNumeric(value)) return false;
+	    int duration = Integer.parseInt(value);
+	    return duration > 0;
+	}
+	
+	
 }
