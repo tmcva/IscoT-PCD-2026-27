@@ -48,7 +48,7 @@ public class GroundMoistureSensor extends Sensor {
 
 	public static void main(String[] args) {
 
-	    if (args.length != 3 || !Utils.isValidPort(args[1]) || !Utils.containsArea(args[2]) || !Utils.isValidZone(args[3])) {
+	    if (args.length != 4 || !Utils.isValidPort(args[1]) || !Utils.containsArea(args[2]) || !Utils.isValidZone(args[3])) {
 	        System.err.println("Invalid arguments!");
 	        return;
 	    }
