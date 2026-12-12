@@ -1,74 +1,114 @@
 package iscot.client.actuator;
 
 import java.awt.BorderLayout;
-
+import java.io.IOException;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
-
+import javax.swing.SwingUtilities;
 import iscot.client.Actuator;
 import iscot.client.gui.ACIcon;
 import iscot.enums.AirConditioningMode;
 import iscot.enums.Areas;
+import iscot.enums.Type;
 import iscot.events.HighLevelOrderEvent;
 import iscot.events.order.AreaTemperatureOrderEvent;
+import iscot.events.order.AreaVentilationOrderEvent;
+import iscot.utils.Utils;
 
 public class AirConditioner extends Actuator {
+    private final ACIcon acIcon = new ACIcon();
+    private final JLabel modeLabel = new JLabel("Desligado", JLabel.CENTER);
 
-	@Override
-	protected void executeOrder(HighLevelOrderEvent event) {
-		// TODO Auto-generated method stub
-		
-	}
-	
-	@Override
-	protected void createGUI(Areas area) {
-		// TODO Auto-generated method stub
-		
-	}
-	
-    public static void main(String[] args) throws NumberFormatException, InterruptedException {
-        if(args.length!=3) {
-            System.err.println("Invalid arguments!");
-        }
-        else {
-            // TODO connect to the server
+    private AirConditioningMode temperatureMode = AirConditioningMode.Desligado;
+    private boolean ventilationRequested = false;
+    private AirConditioningMode currentMode = AirConditioningMode.Desligado;
 
-            // TODO register with the server
-            Areas area=Areas.valueOf(args[2]);
-
-            JFrame janela = new JFrame("Ar condicionado em "+area);
-            janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-
-            // Criar os componentes gráficos
-            JPanel painel=new JPanel();
-            painel.setLayout(new BorderLayout());
-
-            ACIcon airConditioner = new ACIcon();
-
-            painel.add(airConditioner,BorderLayout.CENTER);
-            janela.setContentPane(painel);
-            janela.setLocation(600, 400);
-            janela.setMinimumSize(janela.getSize());
-            janela.pack();
-            janela.setVisible(true);
-
-            Thread.sleep(5000);
-
-            // TODO: receive and handle messages from server
-
-            // Simular a receção de uma ordem
-            AreaTemperatureOrderEvent evento =
-                    new AreaTemperatureOrderEvent(
-                            area,
-                            AirConditioningMode.Frio,
-                            22.0);
-
-            System.out.println(evento);
-
-            // Aplicar a ordem ao componente gráfico
-            airConditioner.setModo(evento.getModo());
-            airConditioner.setTemperatura(evento.getTemperatura());
-        }
+    private AirConditioningMode determineMode() {
+        if (temperatureMode != AirConditioningMode.Desligado) return temperatureMode;
+        if (ventilationRequested) return AirConditioningMode.Ventilação;
+        return AirConditioningMode.Desligado;
     }
 
+    @Override
+    protected void executeOrder(HighLevelOrderEvent event) {
+        if (event instanceof AreaTemperatureOrderEvent) {
+            AreaTemperatureOrderEvent order = (AreaTemperatureOrderEvent) event;
+            double target = order.getTemperatura();
+            if (!Utils.isValidTemperature(target)) throw new IllegalArgumentException("Temperatura alvo inválida");
+            temperatureMode = order.getModo();
+            SwingUtilities.invokeLater(() -> acIcon.setTemperatura(target));
+        
+        } else if (event instanceof AreaVentilationOrderEvent) {
+            AreaVentilationOrderEvent order = (AreaVentilationOrderEvent) event;
+            ventilationRequested = order.isLigado();
+
+        } else {
+            throw new IllegalArgumentException("Esperada uma ordem de temperatura ou ventilação");
+        }
+
+        AirConditioningMode newMode = determineMode(); // Guardamos o pedido de ventilação mesmo quando o modo não muda
+        if (newMode == currentMode) return;
+        currentMode = newMode;
+        
+        SwingUtilities.invokeLater(() -> {
+            acIcon.setModo(newMode);
+            modeLabel.setText(newMode.toString());
+        });
+
+        addHistory("Ar condicionado - " + newMode);
+    }
+
+    @Override
+    protected void createGUI(Areas area) {
+        JFrame janela = new JFrame("Ar condicionado em " + area);
+        configureWindow(janela);
+
+        JPanel painel = new JPanel();
+        painel.setLayout(new BorderLayout());
+
+        painel.add(modeLabel, BorderLayout.NORTH);
+        painel.add(acIcon, BorderLayout.CENTER);
+        painel.add(createHistoryPanel(), BorderLayout.SOUTH);
+
+        janela.setContentPane(painel);
+        janela.setLocation(600, 400);
+        janela.pack();
+        janela.setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        if (args.length != 3 || !Utils.isValidPort(args[1]) || !Utils.containsArea(args[2])) {
+            System.err.println("Invalid arguments!");
+            return;
+        }
+
+        String serverAddr = args[0];
+        int port = Integer.parseInt(args[1]);
+        Areas area = Areas.valueOf(args[2]);
+
+        AirConditioner airConditioner = new AirConditioner();
+
+        try {
+            airConditioner.connectToServer(serverAddr, port);
+
+            airConditioner.register(area, Type.ACTUATOR);
+
+            airConditioner.subscribe(area, AreaTemperatureOrderEvent.class);
+            airConditioner.subscribe(area, AreaVentilationOrderEvent.class);
+
+            SwingUtilities.invokeLater(() -> airConditioner.createGUI(area));
+
+            airConditioner.processEvents();
+
+        } catch (IOException | ClassNotFoundException | IllegalArgumentException e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                airConditioner.disconnect();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
 }
