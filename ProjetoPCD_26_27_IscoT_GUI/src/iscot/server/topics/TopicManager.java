@@ -54,7 +54,7 @@ public class TopicManager {
 	public void confirmDelivery(TopicKey key, long deliveryId, int deviceId) {
 		Topic topic = getTopic(key);
 		if(topic == null) return;
-		confirmDelivery(key, deliveryId, deviceId);
+		topic.confirmDelivery(deliveryId, deviceId);
 	}
 	
 }

@@ -110,7 +110,7 @@ public class ClientHandler extends Thread {
 	
 	private void handleConsumptionConfirmation(ConsumptionConfirmationEvent event) throws IOException {
 		validateConsumptionPermissions(event.getArea(), event.getEventType());
-		TopicKey topicKey = new TopicKey(event.getClass(), area);
+		TopicKey topicKey = new TopicKey(event.getEventType(), area);
 		topicManager.confirmDelivery(topicKey, event.getDeliveryId(), deviceId);
 	}
 	
