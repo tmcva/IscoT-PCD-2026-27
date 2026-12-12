@@ -14,114 +14,122 @@ import iscot.events.order.AreaIrrigationOrderEvent;
 import iscot.utils.Utils;
 
 public class Irrigation extends Actuator {
-	private final IrrigationIcon irrigationIcon = new IrrigationIcon();
-	private final int zone;
-	private boolean ativa = false;
-	private Thread irrigationTimer;
-	
-	public Irrigation(int zone) {
-	    this.zone = zone;
-	    irrigationIcon.setZona(zone);
-	    irrigationIcon.setDuracao(0);
-	}
-	
-	private synchronized void stopIrrigation() {
-		if(!ativa) return;
-		ativa = false;
-	    irrigationIcon.setDuracao(0);
-	    irrigationIcon.setAtiva(ativa);
-	 	addHistory("Rega desligada");
-	}
-	
-	private synchronized void startIrrigationTimer(int duration) { //criar uma thread para ligar a rega e contar até ser interrompido
-	    irrigationTimer = new Thread(() -> {
-	        try {
-	            Thread.sleep(duration * 1000L);
-	        } catch (InterruptedException e) {
-	            return;
-	        }
-	        synchronized (this) {
-	            if (Thread.currentThread() != irrigationTimer) return;
+    private final IrrigationIcon irrigationIcon = new IrrigationIcon();
+    private final int zone;
+    private boolean ativa = false;
+    private Thread irrigationTimer;
 
-	            stopIrrigation();
-	            irrigationTimer = null;
-	        }
-	    });
+    public Irrigation(int zone) {
+        this.zone = zone;
+        irrigationIcon.setZona(zone);
+        irrigationIcon.setDuracao(0);
+    }
 
-	    irrigationTimer.start();
-	}
-	
-	@Override
-	protected void executeOrder(HighLevelOrderEvent event) {
-	    if (!(event instanceof AreaIrrigationOrderEvent)) throw new IllegalArgumentException("Esperado um AreaIrrigationOrderEvent");
-	    AreaIrrigationOrderEvent order = (AreaIrrigationOrderEvent) event;
-	    if (order.getZona() != zone) return;
-	    boolean novoEstado = order.isAtiva();
-	    if (ativa == novoEstado) return;
-	    irrigationIcon.setDuracao(order.getDuracao());
-	    ativa = novoEstado;
-	    irrigationIcon.setAtiva(ativa);
-	    if (ativa) {
-	        addHistory("Rega ligada durante " + order.getDuracao() + " s");
-	    } else {
-	        addHistory("Rega desligada");
-	    }
-	}
-	
-	@Override
-	protected void createGUI(Areas area) {
-	    JFrame janela = new JFrame("Rega em " + area + " - Zona " + zone);
+    private synchronized void startIrrigationTimer(int duration) {
+        irrigationTimer = new Thread(() -> {
+            try {
+                Thread.sleep(duration * 1000L);
+            } catch (InterruptedException e) {
+                return;
+            }
+            synchronized (this) {
+                // Um temporizador antigo não pode desligar uma nova rega.
+                if (Thread.currentThread() != irrigationTimer) return;
 
-	    configureWindow(janela);
+                irrigationTimer = null;
+                stopIrrigation();
+            }
+        });
 
-	    JPanel painel = new JPanel();
-	    painel.setLayout(new BorderLayout());
+        irrigationTimer.start();
+    }
 
-	    painel.add(irrigationIcon, BorderLayout.CENTER);
-	    painel.add(createHistoryPanel(), BorderLayout.SOUTH);
+    private synchronized void cancelIrrigationTimer() {
+        if (irrigationTimer == null) return;
 
-	    janela.setContentPane(painel);
-	    janela.setLocation(600, 400);
-	    janela.pack();
-	    janela.setVisible(true);
-	}
-	
-	
-	public static void main(String[] args) {
-	    if (args.length != 4 || !Utils.isValidPort(args[1])
-	            || !Utils.containsArea(args[2]) || !Utils.isValidZone(args[3])) {
-	        System.err.println("Invalid arguments!");
-	        return;
-	    }
+        irrigationTimer.interrupt();
+        irrigationTimer = null;
+    }
 
-	    String serverAddr = args[0];
-	    int port = Integer.parseInt(args[1]);
-	    Areas area = Areas.valueOf(args[2]);
-	    int zone = Integer.parseInt(args[3]);
+    private synchronized void stopIrrigation() {
+        if (!ativa) return;
 
-	    Irrigation irrigation = new Irrigation(zone);
+        cancelIrrigationTimer();
+        ativa = false;
+        irrigationIcon.setDuracao(0);
+        irrigationIcon.setAtiva(ativa);
+        addHistory("Rega desligada");
+    }
 
-	    try {
-	        irrigation.connectToServer(serverAddr, port);
+    @Override
+    protected synchronized void executeOrder(HighLevelOrderEvent event) {
+        if (!(event instanceof AreaIrrigationOrderEvent)) throw new IllegalArgumentException("Esperado um AreaIrrigationOrderEvent");
+        AreaIrrigationOrderEvent order = (AreaIrrigationOrderEvent) event;
+        if (order.getZona() != zone) return;
+        if (ativa == order.isAtiva()) return;
+        if (!order.isAtiva()) {
+            stopIrrigation();
+            return;
+        }
+        int duration = order.getDuracao();
+        if (duration <= 0) throw new IllegalArgumentException("A duração da rega deve ser positiva");
+        ativa = true;
+        irrigationIcon.setDuracao(duration);
+        irrigationIcon.setAtiva(ativa);
+        addHistory("Rega ligada (duração prevista de " + duration + " s)");
+        startIrrigationTimer(duration);
+    }
 
-	        irrigation.register(area, Type.ACTUATOR);
+    @Override
+    protected void createGUI(Areas area) {
+        JFrame janela = new JFrame("Rega em " + area + " - Zona " + zone);
+        configureWindow(janela);
 
-	        irrigation.subscribe(area, AreaIrrigationOrderEvent.class);
+        JPanel painel = new JPanel();
+        painel.setLayout(new BorderLayout());
 
-	        SwingUtilities.invokeLater(() -> irrigation.createGUI(area));
+        painel.add(irrigationIcon, BorderLayout.CENTER);
+        painel.add(createHistoryPanel(), BorderLayout.SOUTH);
 
-	        irrigation.processEvents();
+        janela.setContentPane(painel);
+        janela.setLocation(600, 400);
+        janela.pack();
+        janela.setVisible(true);
+    }
 
-	    } catch (IOException | ClassNotFoundException | IllegalArgumentException e) {
-	        e.printStackTrace();
+    public static void main(String[] args) {
+        if (args.length != 4 || !Utils.isValidPort(args[1]) || !Utils.containsArea(args[2]) || !Utils.isValidZone(args[3])) {
+            System.err.println("Invalid arguments!");
+            return;
+        }
 
-	    } finally {
-	        try {
-	            irrigation.disconnect();
-	        } catch (IOException e) {
-	            e.printStackTrace();
-	        }
-	    }
-	}
+        String serverAddr = args[0];
+        int port = Integer.parseInt(args[1]);
+        Areas area = Areas.valueOf(args[2]);
+        int zone = Integer.parseInt(args[3]);
 
+        Irrigation irrigation = new Irrigation(zone);
+
+        try {
+            irrigation.connectToServer(serverAddr, port);
+
+            irrigation.register(area, Type.ACTUATOR);
+
+            irrigation.subscribe(area, AreaIrrigationOrderEvent.class);
+
+            SwingUtilities.invokeLater(() -> irrigation.createGUI(area));
+
+            irrigation.processEvents();
+
+        } catch (IOException | ClassNotFoundException | IllegalArgumentException e) {
+            e.printStackTrace();
+        } finally {
+            irrigation.stopIrrigation();
+            try {
+                irrigation.disconnect();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
 }
