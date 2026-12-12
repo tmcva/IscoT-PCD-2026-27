@@ -15,10 +15,15 @@ import iscot.events.sensor.GroundMoistureSensorEvent;
 import iscot.utils.Utils;
 
 public class GroundMoistureSensor extends Sensor {
+	private final int zone;
 
+	public GroundMoistureSensor(int zone) {
+	    this.zone = zone;
+	}
+	
 	@Override
 	protected void createGUI(Areas area) {
-	    JFrame janela = new JFrame("Humidade do solo em " + area);
+	    JFrame janela = new JFrame("Humidade do solo em " + area + " - Zona " + zone);
 
 	    configureWindow(janela);
 
@@ -29,7 +34,7 @@ public class GroundMoistureSensor extends Sensor {
 	        "S", "Humidade do solo - " + area, "%",
 	        0, 100, 1, 50,
 	        valor -> {
-	            GroundMoistureSensorEvent evento = new GroundMoistureSensorEvent(area, valor);
+	            GroundMoistureSensorEvent evento = new GroundMoistureSensorEvent(area, valor, zone);
 	            publishEvent(evento);
 	        }
 	    );
@@ -43,7 +48,7 @@ public class GroundMoistureSensor extends Sensor {
 
 	public static void main(String[] args) {
 
-	    if (args.length != 3 || !Utils.isValidPort(args[1]) || !Utils.containsArea(args[2])) {
+	    if (args.length != 3 || !Utils.isValidPort(args[1]) || !Utils.containsArea(args[2]) || !Utils.isValidZone(args[3])) {
 	        System.err.println("Invalid arguments!");
 	        return;
 	    }
@@ -51,8 +56,9 @@ public class GroundMoistureSensor extends Sensor {
 	    String serverAddr = args[0];
 	    int port = Integer.parseInt(args[1]);
 	    Areas area = Areas.valueOf(args[2]);
+	    int zone = Integer.parseInt(args[3]);
 
-	    GroundMoistureSensor groundMoistureSensor = new GroundMoistureSensor();
+	    GroundMoistureSensor groundMoistureSensor = new GroundMoistureSensor(zone);
 
 	    try {
 	        groundMoistureSensor.connectToServer(serverAddr, port);

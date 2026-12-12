@@ -4,10 +4,12 @@ import iscot.enums.Areas;
 import iscot.events.SensorEvent;
 
 public class GroundMoistureSensorEvent extends SensorEvent {
-
-    public GroundMoistureSensorEvent(Areas area, double moisture) {
-        super(area, moisture);
-    }
+	private final int zone;
+	
+	public GroundMoistureSensorEvent(Areas area, double moisture, int zone) {
+	    super(area, moisture);
+	    this.zone = zone;
+	}
 
     public double getMoisture() {
         return getValue();
@@ -15,13 +17,14 @@ public class GroundMoistureSensorEvent extends SensorEvent {
 
     @Override
     public String toString() {
-        return "GroundMoistureSensorEvent [moisture="
-                + getMoisture()
-                + ", area=" + getArea() + "]";
+        return "GroundMoistureSensorEvent "
+        		+ "[moisture=" + getMoisture()
+                + ", area=" + getArea() 
+                + ", zona=" + getZone() 
+                + "]";
     }
 
 	public int getZone() {
-		// TODO Auto-generated method stub
-		return 0;
+		return zone;
 	}
 }
