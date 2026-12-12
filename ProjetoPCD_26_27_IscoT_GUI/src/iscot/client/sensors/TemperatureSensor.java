@@ -12,6 +12,12 @@ import iscot.events.sensor.TemperatureSensorEvent;
 
 public class TemperatureSensor extends Sensor {
 
+	@Override
+	protected void createGUI(Areas area) {
+		// TODO Auto-generated method stub
+		
+	}
+	
     public static void main(String[] args)
             throws NumberFormatException, InterruptedException {
 
@@ -49,4 +55,5 @@ public class TemperatureSensor extends Sensor {
             janela.setVisible(true);
         }
     }
+
 }

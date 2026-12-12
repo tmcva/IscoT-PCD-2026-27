@@ -6,16 +6,19 @@ import java.net.UnknownHostException;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 
 import iscot.client.Actuator;
 import iscot.client.gui.VentilatorIcon;
 import iscot.enums.Areas;
+import iscot.enums.Type;
 import iscot.events.HighLevelOrderEvent;
 import iscot.events.order.AreaVentilationOrderEvent;
+import iscot.utils.Utils;
 
 public class Ventilator extends Actuator {
 	
-	private final static VentilatorIcon ventilator = new VentilatorIcon();
+	private final VentilatorIcon ventilatorIcon = new VentilatorIcon();
 	/**
 	 * 
 	 * @param server address and port
@@ -30,55 +33,57 @@ public class Ventilator extends Actuator {
 	
 	@Override
 	protected void executeOrder(HighLevelOrderEvent event) {
-		if(!(event instanceof AreaVentilationOrderEvent)) throw new IllegalArgumentException();
+		if(!(event instanceof AreaVentilationOrderEvent)) throw new IllegalArgumentException("Esperado um AreaVentilationOrderEvent");
 		AreaVentilationOrderEvent areaVentilationOrderEvent = (AreaVentilationOrderEvent) event;
-		ventilator.setLigado(areaVentilationOrderEvent.isLigado());
+		ventilatorIcon.setLigado(areaVentilationOrderEvent.isLigado());
 	}
 	
+	protected void createGUI(Areas area) {
+		JFrame janela = new JFrame("Ventilador em " + area);
+
+	    configureWindow(janela);
+
+	    JPanel painel = new JPanel();
+	    painel.setLayout(new BorderLayout());
+
+	    painel.add(ventilatorIcon, BorderLayout.CENTER);
+
+	    janela.setContentPane(painel);
+	    janela.setLocation(600, 400);
+	    janela.pack();
+	    janela.setVisible(true);
+	}
 	
 	public static void main(String[] args) throws NumberFormatException, UnknownHostException, IOException, InterruptedException, ClassNotFoundException {
-		if(args.length!=3) {
+		if(args.length!=3 || !Utils.isValidPort(args[1]) || !Utils.containsArea(args[2])) {
 			System.err.println("Invalid arguments!");
 		}
 		else {
-			// TODO connect to server
-			
-			// TODO register with the server
+			String serverAddr = args[0];
+			int port = Integer.parseInt(args[1]);
 			Areas area=Areas.valueOf(args[2]);
 			
-			JFrame janela = new JFrame("Ventilador em "+area);
-			janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+			Ventilator ventilator = new Ventilator();
+			try {
+			    ventilator.connectToServer(serverAddr, port);
 
-		
-			
-			// Criar os componentes gráficos
-			JPanel painel=new JPanel();
-			painel.setLayout(new BorderLayout());
-			//VentilatorIcon ventilator = new VentilatorIcon();
-			
-			painel.add(ventilator,BorderLayout.CENTER);
-			janela.setContentPane(painel);
-			janela.setLocation(600, 400);
-			janela.setMinimumSize(janela.getSize());
-			janela.pack();
-			janela.setVisible(true);
-			
-			Thread.sleep(5000);
-			//ventilator.setAtivo(true);
+			    ventilator.register(area, Type.ACTUATOR);
 
-			// TODO: receive and handle messages from server
-			
-			// TODO: for first phase: create an appropriate event hardcoded locally and change the GUI accordingly
+			    ventilator.subscribe(area, AreaVentilationOrderEvent.class);
 
+			    SwingUtilities.invokeLater(() -> ventilator.createGUI(area));//precisamos de continuar a ter uma janela funcional enquanto esperamos
 
-			// Simular a receção de uma ordem para ligar
-			AreaVentilationOrderEvent evento = new AreaVentilationOrderEvent(area, true);
-			
-			System.out.println(evento);
-			
-			// Aplicar a ordem ao componente gráfico
-			ventilator.setLigado(evento.isLigado());
+			    ventilator.processEvents();
 
+			} catch (IOException | ClassNotFoundException | IllegalArgumentException e) {
+			    e.printStackTrace();
+			} finally {
+			    try {
+			    	ventilator.disconnect();
+			    } catch (IOException e) {
+			        e.printStackTrace();
+			    }
+			}
 		}
 	}
 

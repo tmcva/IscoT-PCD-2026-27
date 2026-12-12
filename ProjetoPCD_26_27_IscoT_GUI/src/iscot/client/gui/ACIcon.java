@@ -1,7 +1,10 @@
 package iscot.client.gui;
 
-import java.awt.*;
-import java.awt.geom.*;
+import java.awt.BasicStroke;
+import java.awt.Color;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 
 import iscot.enums.AirConditioningMode;
 

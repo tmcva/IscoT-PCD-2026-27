@@ -12,6 +12,12 @@ import iscot.events.sensor.GroundMoistureSensorEvent;
 
 public class GroundMoistureSensor extends Sensor {
 
+	@Override
+	protected void createGUI(Areas area) {
+		// TODO Auto-generated method stub
+		
+	}
+	
     public static void main(String[] args) throws NumberFormatException, InterruptedException {
         if(args.length!=3) {
             System.err.println("Invalid arguments!");
@@ -47,4 +53,5 @@ public class GroundMoistureSensor extends Sensor {
             janela.setVisible(true);
         }
     }
+
 }

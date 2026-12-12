@@ -6,15 +6,25 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 import iscot.client.Actuator;
-import iscot.client.Client;
 import iscot.client.gui.LightIcon;
-
 import iscot.enums.Areas;
 import iscot.events.HighLevelOrderEvent;
 import iscot.events.order.AreaLightingOrderEvent;
 
 public class Light extends Actuator {
 
+	@Override
+	protected void executeOrder(HighLevelOrderEvent event) {
+		// TODO Auto-generated method stub
+		
+	}
+	
+	@Override
+	protected void createGUI(Areas area) {
+		// TODO Auto-generated method stub
+		
+	}
+	
     public static void main(String[] args) throws NumberFormatException, InterruptedException {
         if(args.length!=3) {
             System.err.println("Invalid arguments!");
@@ -56,9 +66,4 @@ public class Light extends Actuator {
         }
     }
 
-	@Override
-	protected void executeOrder(HighLevelOrderEvent event) {
-		// TODO Auto-generated method stub
-		
-	}
 }

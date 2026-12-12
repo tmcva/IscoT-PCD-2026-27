@@ -6,7 +6,12 @@ import java.io.IOException;
 
 import javax.swing.JFrame;
 
+import iscot.enums.Areas;
+
 public abstract class GUIClient extends Client { //Para desconectar ao fechar a janela
+	
+	protected abstract void createGUI(Areas area);
+	
 	protected void configureWindow(JFrame janela) {
 	    janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 

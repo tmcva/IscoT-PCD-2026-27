@@ -10,7 +10,14 @@ import iscot.client.gui.SensorControl;
 import iscot.enums.Areas;
 import iscot.events.sensor.LightSensorEvent;
 
+
 public class LightSensor extends Sensor {
+
+	@Override
+	protected void createGUI(Areas area) {
+		// TODO Auto-generated method stub
+		
+	}
 
     public static void main(String[] args) throws NumberFormatException, InterruptedException {
         if(args.length!=3) {
@@ -47,4 +54,5 @@ public class LightSensor extends Sensor {
             janela.setVisible(true);
         }
     }
+
 }

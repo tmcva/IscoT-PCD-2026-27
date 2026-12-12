@@ -3,15 +3,14 @@ package iscot.client;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.net.InetAddress;
 import java.net.Socket;
-import iscot.events.subscription.SubscriptionEvent;
 
 import iscot.enums.Areas;
 import iscot.enums.Type;
 import iscot.events.Event;
 import iscot.events.registration.RegistrationEvent;
 import iscot.events.registration.RegistrationResponseEvent;
+import iscot.events.subscription.SubscriptionEvent;
 
 public abstract class Client {
 	

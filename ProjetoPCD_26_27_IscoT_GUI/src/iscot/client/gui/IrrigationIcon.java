@@ -1,7 +1,10 @@
 package iscot.client.gui;
 
-import java.awt.*;
-import java.awt.geom.*;
+import java.awt.Color;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.geom.Path2D;
 
 public class IrrigationIcon extends ComponentState {
 	private int zona = 1;

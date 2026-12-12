@@ -1,7 +1,11 @@
 package iscot.client.gui;
 
-import java.awt.*;
-import javax.swing.*;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics;
+
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 
 public abstract class ComponentState extends JPanel {
 

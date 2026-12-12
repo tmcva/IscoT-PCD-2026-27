@@ -4,7 +4,6 @@ import java.io.IOException;
 
 import iscot.events.Event;
 import iscot.events.HighLevelOrderEvent;
-import iscot.events.SensorEvent;
 
 public abstract class Actuator extends GUIClient {
 	

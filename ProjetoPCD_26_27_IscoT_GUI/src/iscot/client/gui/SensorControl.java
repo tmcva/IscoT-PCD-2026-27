@@ -3,6 +3,7 @@ package iscot.client.gui;
 
 import java.awt.BorderLayout;
 import java.util.function.DoubleConsumer;
+
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
