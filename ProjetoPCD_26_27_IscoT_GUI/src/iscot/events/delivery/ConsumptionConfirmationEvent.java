@@ -7,8 +7,16 @@ public class ConsumptionConfirmationEvent extends Event {
 	private final Class<? extends Event> eventType;
 	
 	public ConsumptionConfirmationEvent(DeliveryEvent delivery) {
-		super(delivery.getEvent().getArea());
+		super(delivery.getArea());
 		deliveryId = delivery.getDeliveryId();
 		eventType = delivery.getEvent().getClass();
+	}
+	
+	public long getDeliveryId() {
+	    return deliveryId;
+	}
+
+	public Class<? extends Event> getEventType() {
+	    return eventType;
 	}
 }
