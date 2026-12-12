@@ -43,7 +43,7 @@ public class Topic {
 	}
 	
 	public synchronized void completeDelivery(TopicDelivery delivery) {
-		if (events.peek() != delivery.getEvent()) throw new IllegalStateException();
+		if (events.peek() != delivery.getEvent()) throw new IllegalStateException("A entrega não corresponde ao evento atual");
 		events.poll();
 	}
 	

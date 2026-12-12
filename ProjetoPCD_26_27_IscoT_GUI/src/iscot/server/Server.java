@@ -12,7 +12,7 @@ public class Server {
 	
 	private static final int PORTO = 8080;
 	private final ClientRegistry registry = new ClientRegistry();
-	private final TopicManager topicManager = new TopicManager();
+	private final TopicManager topicManager = new TopicManager(registry);
 	
 	public void startServing() throws IOException {
 		

@@ -6,14 +6,22 @@ import java.util.List;
 import java.util.Map;
 
 import iscot.events.Event;
+import iscot.server.clientHandlers.ClientRegistry;
 
 public class TopicManager {
 	private final Map<TopicKey, Topic> topics = new HashMap<>();
+	private final ClientRegistry registry;
 	
+	public TopicManager(ClientRegistry registry) {
+		this.registry = registry;
+	}
+
 	private synchronized Topic getOrCreateTopic(TopicKey key) {
 		if (topics.containsKey(key)) return topics.get(key);
 		Topic topic = new Topic(key);
 		topics.put(key, topic);
+		TopicDispatcher topicDispatcher = new TopicDispatcher(topic, registry);
+		topicDispatcher.start();
 		return topic;
 	}
 	
