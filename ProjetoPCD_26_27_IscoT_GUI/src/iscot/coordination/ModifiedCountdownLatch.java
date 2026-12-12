@@ -20,11 +20,11 @@ public class ModifiedCountdownLatch {
 
         while (count > 0 && remainingTime > 0) {
 
-            wait(waitPeriod);
+            wait(remainingTime);
 
         	long elapsedTime = (System.nanoTime() - startTime) / 1000000;
 
-            remainingTime -= elapsedTime;
+            remainingTime = waitPeriod - elapsedTime;
 
         }
     }
