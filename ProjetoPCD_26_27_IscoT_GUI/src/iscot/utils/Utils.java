@@ -15,7 +15,8 @@ public class Utils {
     }
 	
 	public static boolean isDouble(String str) {
-        try {
+		if (str == null) return false;
+		try {
         	Double.parseDouble(str);
             return true;
         } catch (NumberFormatException e) {
