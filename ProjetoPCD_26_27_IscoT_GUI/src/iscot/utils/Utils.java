@@ -56,4 +56,12 @@ public class Utils {
 	        return false;
 	    }
 	}
+	
+	public static boolean isValidLight(String value) {
+	    if(!isDouble(value)) return false;
+	    double light = Double.parseDouble(value);
+	    if(!Double.isFinite(light)) return false;
+	    return (light <= 1000 && light >= 0);
+	}
+	
 }

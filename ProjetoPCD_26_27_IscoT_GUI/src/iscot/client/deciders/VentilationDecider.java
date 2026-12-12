@@ -19,6 +19,15 @@ public class VentilationDecider extends Decider {
 		this.humidityThreshold = humidityThreshold;
 	}
 	
+	@Override
+	protected HighLevelOrderEvent decide(SensorEvent event) {
+		if(!(event instanceof HumiditySensorEvent)) throw new IllegalArgumentException("Tipo de Evento diferente de HumidityEvent");
+		HumiditySensorEvent humiditySensorEvent = (HumiditySensorEvent) event;
+		double humidityLevel = humiditySensorEvent.getHumidity();
+		return new AreaVentilationOrderEvent(event.getArea() , (humidityLevel > humidityThreshold));
+	}
+	
+	
 	public static void main(String[] args) {
 		if (args.length != 4 || !Utils.isValidPort(args[1]) || !Utils.containsArea(args[2]) || !Utils.isValidHumidity(args[3])) {
 			    System.err.println("Invalid arguments!");
@@ -52,12 +61,5 @@ public class VentilationDecider extends Decider {
 		}
 	}
 
-	@Override
-	protected HighLevelOrderEvent decide(SensorEvent event) {
-		if(!(event instanceof HumiditySensorEvent)) throw new IllegalArgumentException("Tipo de Evento diferente de HumidityEvent");
-		HumiditySensorEvent humiditySensorEvent = (HumiditySensorEvent) event;
-		double humidityLevel = humiditySensorEvent.getHumidity();
-		return new AreaVentilationOrderEvent(event.getArea() , (humidityLevel > humidityThreshold));
-	}
 	
 }

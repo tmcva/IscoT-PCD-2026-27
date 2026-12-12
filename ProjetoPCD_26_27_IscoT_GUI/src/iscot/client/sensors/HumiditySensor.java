@@ -42,9 +42,7 @@ public class HumiditySensor extends Sensor {
 	        "H", "Humidade - " + area, "%",
 	        0, 100, 1, 50,
 	        valor -> {
-	            HumiditySensorEvent evento =
-	                new HumiditySensorEvent(area, valor);
-
+	            HumiditySensorEvent evento = new HumiditySensorEvent(area, valor);
 	            publishEvent(evento);
 	        }
 	    );

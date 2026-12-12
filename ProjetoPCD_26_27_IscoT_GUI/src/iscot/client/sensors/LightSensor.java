@@ -29,9 +29,7 @@ public class LightSensor extends Sensor {
 	        "L", "Luminosidade - " + area, "lux",
 	        0, 1000, 10, 500,
 	        valor -> {
-	            LightSensorEvent evento =
-	                new LightSensorEvent(area, valor);
-
+	            LightSensorEvent evento = new LightSensorEvent(area, valor);
 	            publishEvent(evento);
 	        }
 	    );
