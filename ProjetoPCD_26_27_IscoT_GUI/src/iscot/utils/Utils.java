@@ -76,5 +76,11 @@ public class Utils {
 	    return duration > 0;
 	}
 	
+	public static boolean isValidTemperature(String value) {
+		if(!isDouble(value))return false;
+		double temperature = Double.parseDouble(value);
+		if(!Double.isFinite(temperature)) return false;
+		return temperature <= 30 && temperature >= 16;
+	}
 	
 }
