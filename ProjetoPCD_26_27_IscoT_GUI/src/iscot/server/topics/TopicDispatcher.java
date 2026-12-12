@@ -7,7 +7,7 @@ import iscot.events.Event;
 import iscot.server.clientHandlers.ClientHandler;
 import iscot.server.clientHandlers.ClientRegistry;
 
-public class TopicDispatcher {
+public class TopicDispatcher extends Thread {
 	private final Topic topic;
 	private final ClientRegistry registry;
 	
@@ -28,6 +28,19 @@ public class TopicDispatcher {
 				e.printStackTrace();
 			}
 			
+		}
+	}
+	
+	@Override
+	public void run() {
+		try {
+			while (!isInterrupted()) {
+				TopicDelivery topicDelivery = topic.awaitDelivery();
+				dispatch(topicDelivery);
+				topic.completeDelivery(topicDelivery);
+			}
+		} catch (InterruptedException e){
+			interrupt();
 		}
 	}
 }

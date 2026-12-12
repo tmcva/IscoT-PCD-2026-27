@@ -42,4 +42,9 @@ public class Topic {
 		return new TopicDelivery(event, subscribers);
 	}
 	
+	public synchronized void completeDelivery(TopicDelivery delivery) {
+		if (events.peek() != delivery.getEvent()) throw new IllegalStateException();
+		events.poll();
+	}
+	
 }
