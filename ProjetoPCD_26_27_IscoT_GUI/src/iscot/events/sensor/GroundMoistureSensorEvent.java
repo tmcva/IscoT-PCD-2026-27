@@ -19,4 +19,9 @@ public class GroundMoistureSensorEvent extends SensorEvent {
                 + getMoisture()
                 + ", area=" + getArea() + "]";
     }
+
+	public int getZone() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
 }
