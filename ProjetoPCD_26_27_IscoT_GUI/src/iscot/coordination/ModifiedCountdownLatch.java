@@ -15,5 +15,17 @@ public class ModifiedCountdownLatch {
     }
 
     public synchronized void await(int waitPeriod) throws InterruptedException {
+    	long startTime = System.nanoTime(); //nanossegundos
+        long remainingTime = waitPeriod;
+
+        while (count > 0 && remainingTime > 0) {
+
+            wait(waitPeriod);
+
+        	long elapsedTime = (System.nanoTime() - startTime) / 1000000;
+
+            remainingTime -= elapsedTime;
+
+        }
     }
 }
