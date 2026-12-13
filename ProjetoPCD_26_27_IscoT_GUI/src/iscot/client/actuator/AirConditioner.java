@@ -2,10 +2,12 @@ package iscot.client.actuator;
 
 import java.awt.BorderLayout;
 import java.io.IOException;
+
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
+
 import iscot.client.Actuator;
 import iscot.client.gui.ACIcon;
 import iscot.enums.AirConditioningMode;
@@ -34,11 +36,21 @@ public class AirConditioner extends Actuator {
     protected void executeOrder(HighLevelOrderEvent event) {
         if (event instanceof AreaTemperatureOrderEvent) {
             AreaTemperatureOrderEvent order = (AreaTemperatureOrderEvent) event;
+            AirConditioningMode mode = order.getModo();
             double target = order.getTemperatura();
+
+            if (mode == null || mode == AirConditioningMode.Ventilação)
+                throw new IllegalArgumentException("Modo inválido para uma ordem de temperatura");
+
             if (!Utils.isValidTemperature(target)) throw new IllegalArgumentException("Temperatura alvo inválida");
-            temperatureMode = order.getModo();
-            SwingUtilities.invokeLater(() -> acIcon.setTemperatura(target));
-        
+
+            temperatureMode = mode;
+
+            SwingUtilities.invokeLater(() -> {
+                acIcon.setTemperatura(target);
+                acIcon.repaint();
+            });
+
         } else if (event instanceof AreaVentilationOrderEvent) {
             AreaVentilationOrderEvent order = (AreaVentilationOrderEvent) event;
             ventilationRequested = order.isLigado();
@@ -47,16 +59,42 @@ public class AirConditioner extends Actuator {
             throw new IllegalArgumentException("Esperada uma ordem de temperatura ou ventilação");
         }
 
-        AirConditioningMode newMode = determineMode(); // Guardamos o pedido de ventilação mesmo quando o modo não muda
+        AirConditioningMode newMode = determineMode();
+
         if (newMode == currentMode) return;
+
         currentMode = newMode;
-        
+
         SwingUtilities.invokeLater(() -> {
             acIcon.setModo(newMode);
             modeLabel.setText(newMode.toString());
         });
 
         addHistory("Ar condicionado - " + newMode);
+    }
+
+    @Override
+    protected boolean isOrderFulfilled(HighLevelOrderEvent event) {
+        if (event instanceof AreaTemperatureOrderEvent) {
+            AreaTemperatureOrderEvent order = (AreaTemperatureOrderEvent) event;
+
+            if (order.getModo() == AirConditioningMode.Desligado) {
+                return currentMode == AirConditioningMode.Desligado
+                        || currentMode == AirConditioningMode.Ventilação;
+            }
+
+            return currentMode == order.getModo();
+        }
+
+        if (event instanceof AreaVentilationOrderEvent) {
+            AreaVentilationOrderEvent order = (AreaVentilationOrderEvent) event;
+
+            boolean ventilating = currentMode == AirConditioningMode.Ventilação;
+
+            return ventilating == order.isLigado();
+        }
+
+        return false;
     }
 
     @Override
