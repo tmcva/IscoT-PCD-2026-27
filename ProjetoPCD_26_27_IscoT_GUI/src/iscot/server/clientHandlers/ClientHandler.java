@@ -144,10 +144,8 @@ public class ClientHandler extends Thread {
         if (eventType == null) throw new IOException("Classe de Evento nula");
         if (Modifier.isAbstract(eventType.getModifiers())) throw new IOException("Classe de Evento abstrata");
         if (clientType == Type.SENSOR) throw new IOException("Permissão negada");
-        if (clientType == Type.DECIDER && !SensorEvent.class.isAssignableFrom(eventType))
-            throw new IOException("Permissão negada");
-        if (clientType == Type.ACTUATOR && !HighLevelOrderEvent.class.isAssignableFrom(eventType))
-            throw new IOException("Permissão negada");
+        if (clientType == Type.DECIDER && !SensorEvent.class.isAssignableFrom(eventType)) throw new IOException("Permissão negada");
+        if (clientType == Type.ACTUATOR && !HighLevelOrderEvent.class.isAssignableFrom(eventType)) throw new IOException("Permissão negada");
     }
 
     @Override
@@ -162,7 +160,6 @@ public class ClientHandler extends Thread {
                 registry.unregisterClient(deviceId);
                 topicManager.unsubscribeAll(deviceId);
             }
-
             try {
                 socket.close();
             } catch (IOException e) {
