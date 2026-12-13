@@ -16,11 +16,9 @@ public class ReceptionConfirmationMessage extends Event {
     public ReceptionConfirmationMessage(DeliveryEvent delivery, int deviceId, boolean success) {
         super(delivery.getArea());
 
-        if (!(delivery.getEvent() instanceof HighLevelOrderEvent))
-            throw new IllegalArgumentException("Esperada uma ordem de alto nível");
+        if (!(delivery.getEvent() instanceof HighLevelOrderEvent)) throw new IllegalArgumentException("Esperada uma ordem de alto nível");
 
-        if (deviceId <= 0)
-            throw new IllegalArgumentException("Identificador de dispositivo inválido");
+        if (deviceId <= 0) throw new IllegalArgumentException("Identificador de dispositivo inválido");
 
         this.event = "evento-recebido";
         this.deviceId = deviceId;
