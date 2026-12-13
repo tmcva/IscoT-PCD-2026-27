@@ -52,7 +52,6 @@ public class TopicDelivery {
 
     public synchronized void confirmExecution(int deviceId, boolean success) {
         if (!pendingExecutions.remove(deviceId)) return;
-
         if (!success) executionFailed = true;
         executionLatch.countdown();
     }
