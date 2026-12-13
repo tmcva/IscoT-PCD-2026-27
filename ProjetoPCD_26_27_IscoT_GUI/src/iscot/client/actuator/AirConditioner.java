@@ -39,8 +39,7 @@ public class AirConditioner extends Actuator {
             AirConditioningMode mode = order.getModo();
             double target = order.getTemperatura();
 
-            if (mode == null || mode == AirConditioningMode.Ventilação)
-                throw new IllegalArgumentException("Modo inválido para uma ordem de temperatura");
+            if (mode == null || mode == AirConditioningMode.Ventilação) throw new IllegalArgumentException("Modo inválido para uma ordem de temperatura");
 
             if (!Utils.isValidTemperature(target)) throw new IllegalArgumentException("Temperatura alvo inválida");
 
@@ -79,8 +78,7 @@ public class AirConditioner extends Actuator {
             AreaTemperatureOrderEvent order = (AreaTemperatureOrderEvent) event;
 
             if (order.getModo() == AirConditioningMode.Desligado) {
-                return currentMode == AirConditioningMode.Desligado
-                        || currentMode == AirConditioningMode.Ventilação;
+                return currentMode == AirConditioningMode.Desligado || currentMode == AirConditioningMode.Ventilação;
             }
 
             return currentMode == order.getModo();

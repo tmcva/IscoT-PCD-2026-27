@@ -20,10 +20,7 @@ public abstract class Actuator extends GUIClient {
 
     protected abstract void executeOrder(HighLevelOrderEvent event);
 
-    // Temporário até cada atuador verificar o seu próprio estado.
-    protected boolean isOrderFulfilled(HighLevelOrderEvent event) {
-        return true;
-    }
+    protected abstract boolean isOrderFulfilled(HighLevelOrderEvent event);
 
     private synchronized boolean executeAndCheck(HighLevelOrderEvent order) {
         try {
