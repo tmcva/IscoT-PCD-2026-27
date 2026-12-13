@@ -2,6 +2,9 @@
 
 Projeto de Programação Concorrente e Distribuída, ISCTE, 2026/27.
 
+Leonor Coelho 	- 129641
+Tomás Varela 	- 129375
+
 O IscoT simula a iluminação, a ventilação, a climatização e a rega de uma casa. O utilizador altera as leituras dos sensores e observa nas janelas dos atuadores como a casa reage. Os decisores aplicam as regras de cada divisão e o servidor encaminha as leituras e as ordens.
 
 ## Executar o projeto no Eclipse
