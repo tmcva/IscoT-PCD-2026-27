@@ -36,9 +36,7 @@ public abstract class Actuator extends GUIClient {
     }
 
     private void confirmExecution(DeliveryEvent delivery, boolean success) throws IOException {
-        ReceptionConfirmationMessage message =
-                new ReceptionConfirmationMessage(delivery, getDeviceId(), success);
-
+        ReceptionConfirmationMessage message = new ReceptionConfirmationMessage(delivery, getDeviceId(), success);
         sendEvent(message);
     }
 
@@ -47,8 +45,7 @@ public abstract class Actuator extends GUIClient {
             DeliveryEvent delivery = receiveDelivery();
             Event event = delivery.getEvent();
 
-            if (!(event instanceof HighLevelOrderEvent))
-                throw new IOException("Evento diferente de HighLevelOrderEvent");
+            if (!(event instanceof HighLevelOrderEvent)) throw new IOException("Evento diferente de HighLevelOrderEvent");
 
             HighLevelOrderEvent order = (HighLevelOrderEvent) event;
 
