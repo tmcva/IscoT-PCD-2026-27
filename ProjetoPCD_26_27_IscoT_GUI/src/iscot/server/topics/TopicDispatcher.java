@@ -20,15 +20,13 @@ public class TopicDispatcher extends Thread {
     }
 
     private void dispatch(TopicDelivery delivery) {
-        DeliveryEvent deliveryEvent = new DeliveryEvent(
-                delivery.getDeliveryId(), delivery.getEvent());
+        DeliveryEvent deliveryEvent = new DeliveryEvent(delivery.getDeliveryId(), delivery.getEvent());
 
         Set<Integer> subscribers = delivery.getSubscribers();
 
         for (int subscriber : subscribers) {
             ClientHandler clientHandler = registry.getClient(subscriber);
             if (clientHandler == null) continue;
-
             try {
                 clientHandler.sendEvent(deliveryEvent);
             } catch (IOException e) {
