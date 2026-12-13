@@ -2,9 +2,11 @@ package iscot.client.actuator;
 
 import java.awt.BorderLayout;
 import java.io.IOException;
+
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
+
 import iscot.client.Actuator;
 import iscot.client.gui.IrrigationIcon;
 import iscot.enums.Areas;
@@ -32,6 +34,7 @@ public class Irrigation extends Actuator {
             } catch (InterruptedException e) {
                 return;
             }
+
             synchronized (this) {
                 // Um temporizador antigo não pode desligar uma nova rega.
                 if (Thread.currentThread() != irrigationTimer) return;
@@ -56,28 +59,54 @@ public class Irrigation extends Actuator {
 
         cancelIrrigationTimer();
         ativa = false;
-        irrigationIcon.setDuracao(0);
-        irrigationIcon.setAtiva(ativa);
+
+        SwingUtilities.invokeLater(() -> irrigationIcon.setDuracao(0));
+        irrigationIcon.setAtiva(false);
+
         addHistory("Rega desligada");
     }
 
     @Override
     protected synchronized void executeOrder(HighLevelOrderEvent event) {
         if (!(event instanceof AreaIrrigationOrderEvent)) throw new IllegalArgumentException("Esperado um AreaIrrigationOrderEvent");
+
         AreaIrrigationOrderEvent order = (AreaIrrigationOrderEvent) event;
+
+        if (!Utils.isValidZone(String.valueOf(order.getZona()))) throw new IllegalArgumentException("Zona inválida");
+
         if (order.getZona() != zone) return;
+
+        int duration = order.getDuracao();
+
+        if (order.isAtiva() && duration <= 0) throw new IllegalArgumentException("A duração da rega deve ser positiva");
+
         if (ativa == order.isAtiva()) return;
+
         if (!order.isAtiva()) {
             stopIrrigation();
             return;
         }
-        int duration = order.getDuracao();
-        if (duration <= 0) throw new IllegalArgumentException("A duração da rega deve ser positiva");
+
         ativa = true;
-        irrigationIcon.setDuracao(duration);
-        irrigationIcon.setAtiva(ativa);
+
+        SwingUtilities.invokeLater(() -> irrigationIcon.setDuracao(duration));
+        irrigationIcon.setAtiva(true);
+
         addHistory("Rega ligada (duração prevista de " + duration + " s)");
+
         startIrrigationTimer(duration);
+    }
+
+    @Override
+    protected synchronized boolean isOrderFulfilled(HighLevelOrderEvent event) {
+        if (!(event instanceof AreaIrrigationOrderEvent)) return false;
+
+        AreaIrrigationOrderEvent order = (AreaIrrigationOrderEvent) event;
+
+        // Ignorar uma ordem de outra zona faz parte do processamento correto.
+        if (order.getZona() != zone) return true;
+
+        return ativa == order.isAtiva();
     }
 
     @Override
@@ -125,6 +154,7 @@ public class Irrigation extends Actuator {
             e.printStackTrace();
         } finally {
             irrigation.stopIrrigation();
+
             try {
                 irrigation.disconnect();
             } catch (IOException e) {
