@@ -2,6 +2,8 @@ package iscot.client.gui;
 
 
 import java.awt.BorderLayout;
+import java.text.DecimalFormat;
+import java.util.Hashtable;
 import java.util.function.DoubleConsumer;
 
 import javax.swing.BorderFactory;
@@ -69,9 +71,16 @@ public class SensorControl extends JPanel {
         );
 
         slider = new JSlider(0, numeroPassos, passoInicial);
-        slider.setMajorTickSpacing(
-            Math.max(1, numeroPassos / 4)
-        );
+        int intervalo = Math.max(1, numeroPassos / 4);
+        slider.setMajorTickSpacing(intervalo);
+
+        // As posições são inteiras, mas as etiquetas mostram a leitura do sensor.
+        Hashtable<Integer, JLabel> etiquetas = new Hashtable<>();
+        DecimalFormat formato = new DecimalFormat("0.##");
+        for (int i = 0; i <= numeroPassos; i += intervalo) {
+            etiquetas.put(i, new JLabel(formato.format(valorNaPosicao(i))));
+        }
+        slider.setLabelTable(etiquetas);
         slider.setPaintTicks(true);
         slider.setPaintLabels(true);
 
@@ -84,8 +93,8 @@ public class SensorControl extends JPanel {
             // Comunicar apenas quando o utilizador
             // termina de arrastar o slider.
             if (!slider.getValueIsAdjusting()
-                    && this.atualizador != null) {
-                this.atualizador.accept(getValor());
+                    && this.atualizador != null) { 
+            	this.atualizador.accept(getValor());
             }
         });
 
@@ -103,8 +112,12 @@ public class SensorControl extends JPanel {
         );
     }
 
+    private double valorNaPosicao(int posicao) {
+        return minimo + posicao * passo;
+    }
+
     public double getValor() {
-        return minimo + slider.getValue() * passo;
+        return valorNaPosicao(slider.getValue());
     }
 
     public void setValor(double valor) {

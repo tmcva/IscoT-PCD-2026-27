@@ -38,7 +38,6 @@ public class Server {
 		try {
 			new Server().startServing();
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 	}
